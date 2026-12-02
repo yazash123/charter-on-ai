@@ -6,16 +6,30 @@ A single self-contained page (`index.html`) with its fonts in `fonts/` and the h
 
 ## Embedding
 
-Served via GitHub Pages at `https://yazash123.github.io/charter-on-ai/`. To embed it on houseofthepeople.uk:
+Served via GitHub Pages at `https://yazash123.github.io/charter-on-ai/`. To embed it on houseofthepeople.uk, paste this into a Webflow Embed element:
 
 ```html
-<iframe src="https://yazash123.github.io/charter-on-ai/"
-        title="The People's Charter on AI"
-        style="width:100%; height:100vh; border:0; display:block;"
-        loading="lazy"></iframe>
+<div class="charter-ai-embed" style="padding-top:80px">
+  <iframe id="charter-ai" src="https://yazash123.github.io/charter-on-ai/"
+          title="The People's Charter on AI"
+          style="display:block; width:100%; height:calc(100vh - 80px); border:0;"></iframe>
+</div>
+<script>
+(function () {
+  var f = document.getElementById('charter-ai'), nav = document.querySelector('.navbar');
+  function fit() {
+    var h = nav ? nav.getBoundingClientRect().height : 80;
+    f.parentNode.style.paddingTop = h + 'px';
+    f.style.height = (window.innerHeight - h) + 'px';
+  }
+  fit(); window.addEventListener('resize', fit);
+})();
+</script>
 ```
 
-The page scrolls inside its own frame (the banners travel sideways as you scroll), so give the iframe a full screen of height. Linking straight to the page is the alternative if the nested scroll feels awkward on a host page.
+The site's navbar is fixed to the top (80px on desktop). The snippet sizes the frame to exactly fill the screen under it, measuring the navbar so it stays right on phones too. If the embed isn't the first thing on the page, remove the `padding-top` (both in the `style` and the line in the script) so it doesn't leave a gap.
+
+The page scrolls inside its own frame (the banners travel sideways as you scroll); once it reaches the end, scrolling carries on down the host page.
 
 ## Editing
 
