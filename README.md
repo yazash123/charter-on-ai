@@ -1,6 +1,6 @@
 # The People's Charter on AI
 
-The results page for the House of the People's Manchester sitting (29 November 2026): 80 members, 40 proposals, voted on after almost 4,000 collective hours of deliberation.
+The results page for the second sitting of the House of the People, in Manchester on 27–29 November 2026: after almost 4,000 collective hours of deliberation, 85 members chosen by democratic lottery decided what Britain and Northern Ireland should do about AI.
 
 A single self-contained page (`index.html`) with its fonts in `fonts/` and the hall photograph in `img/`. All paths are relative, so it runs from any static host.
 
