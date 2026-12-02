@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The People's Charter on AI</title>
+<style id="css">
+/* The People's Charter on AI.
+   Layout: a tall photograph of the hall, rafters to tables, opens the page and drifts as you scroll; under
+   it the yellow hero turns over the headline results. Then one rail of banners, a banner to each group,
+   which travels sideways as you scroll. Every banner is mustard: a head and a run of bricks, one brick
+   to a proposal, parted by thin white lines, each with three dots in the colour of the risk cluster it
+   came from. Touch or pick a brick and it turns yellow; picked, the banner lengthens below it with the
+   full result. */
+:root {
+  color-scheme: light;
+  --dark-red: #c0184f; --dark-green: #387030; --dark-blue: #5878a0;
+  --pink: #e078b0; --purple: #b868c0; --red: #e06050; --orange: #e08850;
+  --light-blue: #c0e8f8; --yellow: #f0e060; --mustard: #e0c060;
+  --black: #0a0a0a; --white: #ffffff; --grey: #6b6b6b; --charcoal: #252329;
+  --font-serif: "Adelphe", Georgia, serif;
+  --font-sans: "BBB Poppins TN", "Poppins", system-ui, sans-serif;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --gap: 28px;
+  --edge: clamp(16px, 3vw, 32px);
+  --bh: 66px;   /* a brick's height */
+}
+@font-face { font-family: "Adelphe"; src: url(fonts/Adelphe-FlorealRegular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Adelphe"; src: url(fonts/Adelphe-FlorealSemiBold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "BBB Poppins TN"; src: url(fonts/BBBPoppinsTN-TextRegular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "BBB Poppins TN"; src: url(fonts/BBBPoppinsTN-TextBold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "BBB Poppins TN"; src: url(fonts/BBBPoppinsTN-TextSemiBold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--charcoal); scrollbar-color: var(--yellow) var(--charcoal); }
+body { margin: 0; background: var(--charcoal); overflow-x: clip; }
+::selection { background: var(--yellow); color: var(--black); }
+.hotp {
+  font: 400 16px/1.6 var(--font-sans); color: var(--white); caret-color: var(--yellow);
+  font-synthesis: none; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+.hotp h1, .hotp h2 { font-family: var(--font-serif); font-weight: 600; margin: 0; text-wrap: balance; }
+.hotp h1 { font-size: clamp(34px, 4.6vw, 56px); line-height: 1.34; }
+.hotp p { margin: 0; }
+.hotp b { font-weight: 700; }
+.hotp a { color: inherit; }
+.hotp button { font: inherit; color: inherit; }
+.wrap { max-width: 1320px; margin: 0 auto; padding-left: var(--edge); padding-right: var(--edge); }
+
+/* the block highlight: white type on black, one block per line */
+.hl { background: var(--black); color: var(--white); padding: .04em .26em .1em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* ── the room ────────────────────────────────────────────────────── */
+/* the whole photograph, from the rafters down to the tables, as tall as the width allows; a narrow screen crops the sides instead */
+.shot { position: relative; margin: 0; height: clamp(320px, max(68.4vw, min(82vh, 680px)), 1500px); overflow: hidden; background: var(--black); }
+.shot img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 54% 78%; }
+/* with the page's script running the photograph is a little taller than its frame, so it can drift */
+.fx .shot img { top: -8%; height: 108%; will-change: transform; }
+.after { position: relative; background: var(--charcoal); }
+
+/* ── top ─────────────────────────────────────────────────────────── */
+.top { color: var(--black); background: var(--yellow); }
+.top-in { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 34px 55px; align-items: start; padding-top: 48px; padding-bottom: 55px; }
+.intro { display: flex; flex-direction: column; gap: 21px; }
+.where { font-size: 14px; line-height: 1.5; }
+.lead { font-size: 18px; line-height: 1.5; max-width: 34em; }
+.top ::selection { background: var(--black); color: var(--yellow); }
+
+/* the headline results turn over in one place; the arrow at the edge brings the next one up */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 13px; min-width: 0; }
+.his { display: grid; }
+.hi { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 13px; align-items: flex-start; opacity: 0; visibility: hidden; transform: translateY(18px); transition: opacity .3s ease-out, transform .3s ease-out, visibility 0s .3s; }
+.hi.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .55s ease-out .12s, transform .7s var(--ease) .12s, visibility 0s; }
+.hi.is-out { transform: translateY(-18px); }
+.big { font: 600 clamp(88px, 13vw, 152px)/.86 var(--font-serif); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.says { font: 400 22px/1.4 var(--font-serif); max-width: 17em; text-wrap: pretty; }
+.hi-go { font-size: 15px; line-height: 1.3; font-weight: 700; }
+.hi-go a { display: inline-block; padding: 6px 0; text-decoration-thickness: 2px; text-underline-offset: 5px; transition: text-underline-offset .25s var(--ease); }
+.hi-go a:hover { text-underline-offset: 8px; }
+.next { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: var(--black); opacity: .45; cursor: pointer; transition: opacity .2s ease-out, transform .4s var(--ease); }
+.next:hover { opacity: 1; transform: translateY(5px); }
+.next:active { transform: translateY(8px); }
+.top a:focus-visible, .next:focus-visible { outline: 3px solid var(--black); outline-offset: 2px; opacity: 1; }
+
+/* ── the hall ────────────────────────────────────────────────────── */
+/* without the travelling rail (a small screen, or motion turned down) the banners hang in rows */
+.hall { padding: 55px 0 21px; }
+.track { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(350px, 100%), 1fr)); gap: 64px var(--gap); align-items: start; max-width: 1320px; margin: 0 auto; padding: 0 var(--edge); }
+.aside { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 13px; max-width: 44em; padding-top: 34px; font-size: 15px; line-height: 1.5; }
+.aside h2 { font-size: clamp(30px, 3vw, 40px); line-height: 1.06; margin-bottom: 8px; }
+
+.banner { --line: rgba(255, 255, 255, .9); min-width: 0; display: flex; flex-direction: column; }
+.is-more { --line: var(--charcoal); }
+/* each banner carries its own length of rail, reaching half a gap either side so the lengths join up */
+.rail { position: relative; height: 6px; margin: 0 calc(var(--gap) / -2); background: var(--white); }
+.rail i { position: absolute; top: -6px; width: 14px; height: 30px; background: var(--c); }
+.rail i:first-child { left: calc(var(--gap) / 2 + 30px); }
+.rail i:last-child { right: calc(var(--gap) / 2 + 30px); }
+.cloth { margin-top: 18px; }
+.b-head { background: var(--c); color: var(--ink); padding: 26px 24px 8px; display: flex; flex-direction: column; gap: 10px; }
+.b-head h2 { font-size: clamp(28px, 2.6vw, 36px); line-height: 1.06; }
+.b-head p { font-size: 15px; line-height: 1.45; }
+.bricks { display: flex; flex-direction: column; background: var(--c); }
+/* a small heading over the column of results, just above the first brick */
+.colhead { align-self: flex-end; margin-top: 10px; }
+.b-head p.colhead { font: 600 16px/1.1 var(--font-serif); }
+.is-more .b-head { padding-top: 10px; padding-bottom: 8px; }
+.is-more .b-head .colhead { margin-top: 0; }
+
+/* a brick: three dots, the demand, the result; a thin line parts it from the one above */
+.brick {
+  position: relative; display: flex; align-items: center; gap: 18px; min-height: var(--bh); padding: 12px 24px 12px 22px; cursor: pointer;
+  background: var(--c); color: var(--ink); border-top: 1.5px solid var(--line); -webkit-tap-highlight-color: transparent;
+  transition: background-color .2s ease-out, color .2s ease-out;
+}
+.dots { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; gap: 4px; width: 44px; height: 19px; background: var(--k); transition: transform .5s var(--ease); }
+.dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--d); transition: transform .5s var(--ease); }
+.bt { flex: 1 1 auto; min-width: 0; font-weight: 600; font-size: 15.5px; line-height: 1.3; letter-spacing: .022em; text-transform: uppercase; text-wrap: balance; }
+.pc { flex: 0 0 auto; font: 600 29px/1 var(--font-serif); font-variant-numeric: tabular-nums; }
+/* touched or picked, a row turns yellow; its little brick lifts and the dots inside it swell without closing up */
+.brick:hover, .brick:focus-visible, .brick[aria-expanded="true"] { background: var(--a); color: var(--black); }
+.brick:hover .dots, .brick:focus-visible .dots, .brick[aria-expanded="true"] .dots { transform: scale(1.12); }
+.brick:hover .dots i, .brick:focus-visible .dots i, .brick[aria-expanded="true"] .dots i { transform: scale(1.18); }
+.brick .dots i:nth-child(2) { transition-delay: .04s; }
+/* members' favourites carry a small ribbon at the right, hung from the line above, in their cluster's colour */
+.is-fav::after { content: ""; position: absolute; top: -1.5px; right: 7px; width: 11px; height: 18px; background: var(--f); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 68%, 0 100%); pointer-events: none; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.brick .dots i:nth-child(3) { transition-delay: .08s; }
+.brick:active { filter: brightness(.95); }
+.brick:focus-visible { outline: 3px solid var(--white); outline-offset: -5px; z-index: 1; }
+/* the tail overlaps the last brick a little, so no seam can open between them */
+.tail { position: relative; height: 36px; margin-top: -2px; background: var(--c); }
+.tail.swallow { clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 30%, 0 100%); }
+.tail.point { clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.tail.zig { clip-path: polygon(0 0, 100% 0, 100% 100%, 87.5% 30%, 75% 100%, 62.5% 30%, 50% 100%, 37.5% 30%, 25% 100%, 12.5% 30%, 0 100%); }
+
+/* ── the full result ─────────────────────────────────────────────── */
+/* it unrolls under its brick, and the banner grows longer */
+.panel { display: grid; grid-template-rows: 0fr; background: var(--c); color: var(--black); transition: grid-template-rows .5s var(--ease); }
+.panel.is-open { grid-template-rows: 1fr; }
+.clip { min-height: 0; overflow: hidden; }
+.panel-in { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; opacity: 0; transition: opacity .25s ease-out; }
+.panel.is-open .panel-in { opacity: 1; transition: opacity .4s ease-out .12s; }
+.res { font-size: 20px; line-height: 1.5; font-weight: 700; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+.res2 { font-size: 16px; }
+.panel .hl { background: var(--black); color: var(--white); }
+.full { font-size: 16px; line-height: 1.55; max-width: 60ch; text-wrap: pretty; }
+.tally { width: 100%; max-width: 520px; padding-top: 24px; }
+/* five bands, strongly agree to strongly disagree, in the colours the House's results always use */
+.bar { position: relative; display: flex; height: 24px; box-shadow: 0 0 0 1px var(--black); }
+.bar i { display: block; height: 100%; min-width: 0; }
+.bar i + i { box-shadow: inset 1px 0 0 var(--black); }
+.bar .sa { background: #79b08c; }
+.bar .ag { background: #c4dac7; }
+.bar .ns { background: #efd975; }
+.bar .d { background: #e8c3b6; }
+.bar .sd { background: #d18071; }
+.bar .l { position: absolute; left: 70%; top: -8px; bottom: -8px; width: 2px; margin-left: -1px; background: var(--black); }
+.bar .seventy { position: absolute; left: 70%; top: -28px; transform: translateX(-50%); font-size: 12px; font-weight: 400; line-height: 1.4; }
+.caps { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; margin-top: 12px; font-size: 13px; line-height: 1.35; }
+.caps span:last-child { text-align: right; }
+.caps em { font-style: normal; white-space: nowrap; }
+.caps b { font-size: 17px; font-variant-numeric: tabular-nums; }
+.note { font-size: 14px; line-height: 1.45; }
+.note-row { display: flex; align-items: flex-start; gap: 10px; }
+.rib { flex: 0 0 auto; width: 11px; height: 18px; margin-top: 1px; background: var(--f); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 68%, 0 100%); }
+.meta { font-size: 13px; line-height: 1.45; }
+.hotp .close { background: var(--black); color: var(--white); border: 0; border-radius: 0; padding: 8px 21px; min-height: 44px; font-weight: 700; cursor: pointer; transition: filter .2s ease-out; }
+.hotp .close:hover { filter: brightness(1.25) contrast(.9); }
+.close:focus-visible { outline: 3px solid var(--black); outline-offset: 3px; }
+
+.foot { padding-top: 55px; padding-bottom: 89px; }
+.foot-in { border-top: 2px solid var(--white); padding-top: 21px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.5; }
+.foot p { max-width: 80ch; }
+
+/* ── the travelling rail: the hall holds still while its banners pass ── */
+.pin { --bh: clamp(46px, 6.8vh, 66px); --bw: clamp(360px, 31vw, 440px); --top: clamp(34px, 9vh, 84px); --pad: max(var(--edge), calc((100vw - 1320px) / 2 + var(--edge))); }
+.pin .hall { padding: 0; }
+.pin .stage { position: sticky; top: 0; height: 100vh; overflow: clip; }
+.pin .track { display: flex; align-items: flex-start; gap: var(--gap); width: max-content; max-width: none; margin: 0; padding: var(--top) var(--pad) 0; will-change: transform; }
+.pin .track::before { content: ""; position: absolute; left: -100vw; right: -100vw; top: var(--top); height: 6px; background: var(--white); }
+.pin .rail { background: none; }
+.pin .banner, .pin .aside { flex: 0 0 auto; }
+.pin .aside { width: clamp(280px, 24vw, 340px); padding-top: 24px; font-size: clamp(13px, 2vh, 15px); gap: clamp(8px, 1.6vh, 13px); }
+.pin .aside h2 { font-size: clamp(26px, 4.6vh, 38px); margin-bottom: 0; }
+.pin .cloth { display: flex; align-items: flex-start; }
+.pin .col { flex: 0 0 auto; width: var(--bw); }
+.pin .b-head { padding: clamp(14px, 2.8vh, 26px) 24px 8px; gap: clamp(5px, 1.1vh, 10px); }
+.pin .b-head h2 { font-size: clamp(24px, 4vh, 34px); }
+.pin .b-head p { font-size: clamp(13px, 1.9vh, 15px); line-height: 1.4; }
+.pin .is-more .b-head { padding-top: 10px; padding-bottom: 8px; }
+.pin .brick { padding-top: 4px; padding-bottom: 4px; }
+.pin .bt { font-size: clamp(13.5px, 1.95vh, 15.5px); line-height: 1.25; }
+.pin .pc { font-size: clamp(22px, 3.4vh, 29px); }
+.pin .tail { height: clamp(20px, 3.6vh, 34px); }
+/* on the rail the hall holds still, so a long result scrolls within the space left under its brick */
+.pin .panel .clip { max-height: var(--room, 52vh); overflow-y: auto; scrollbar-color: var(--black) transparent; }
+.pin .aside { margin-right: 18px; }
+
+/* ── editing the wording (only offered to people who can edit the page) ── */
+.fab { position: absolute; right: 16px; top: 16px; z-index: 30; max-width: calc(100% - 32px); display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+.fab[hidden] { display: none; }
+.editing .fab { position: fixed; background: var(--yellow); color: var(--black); border: 2px solid var(--black); padding: 8px; box-shadow: 0 10px 28px rgba(0, 0, 0, .4); }
+.hotp .fab button { background: var(--yellow); color: var(--black); border: 2px solid var(--black); border-radius: 0; padding: 10px 21px; min-height: 44px; font-weight: 700; line-height: 1.2; cursor: pointer; }
+.hotp .fab button.go { background: var(--white); }
+.fab button:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+.fab button[disabled] { opacity: .5; cursor: default; }
+.fab button[hidden] { display: none; }
+.fab .status { flex: 1 1 220px; min-width: 0; padding: 0 8px; font-size: 14px; line-height: 1.35; }
+.fab .status:empty { display: none; }
+.editing [data-edit] { outline: 1.5px dashed currentColor; outline-offset: 4px; cursor: text; }
+.editing [data-edit]:focus { outline: 2.5px solid currentColor; }
+.editing [data-edit]:empty { display: inline-block; min-width: 3ch; min-height: 1em; }
+/* while editing, every headline result is laid out to be changed */
+.editing .his { display: flex; flex-direction: column; gap: 34px; }
+.editing .hi, .editing .hi.is-on { opacity: 1; visibility: visible; transform: none; transition: none; }
+.editing .big { font-size: 64px; }
+.editing .next { display: none; }
+.editing .hero { display: block; }
+
+@media (max-width: 820px) {
+  .top-in { grid-template-columns: minmax(0, 1fr); padding-top: 34px; padding-bottom: 34px; }
+  .hall { padding-top: 34px; }
+}
+@media (max-width: 620px) {
+  .b-head { padding: 22px 20px 18px; }
+  .brick { padding-left: 18px; padding-right: 18px; gap: 14px; }
+  .bt { font-size: 14.5px; }
+  .panel-in { padding: 18px 18px 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hi, .hi.is-on, .next, .brick, .dots i, .panel, .panel-in { transition: none; }
+}
+
+/* ── hero sandbox: the whole first screen is the room ────────────────
+   The title sits over the long iron beam in the photograph, in a see-through yellow box; the headline
+   results turn over in a second one lower down, over the tables, leaving the room's own Collective and
+   Intelligence banners clear. It fades out as soon as you start to scroll, and the photograph lifts away
+   a little faster than the page, cut off straight above the charcoal rail. */
+.shot { position: relative; height: 100vh; height: 100svh; min-height: 540px; max-height: 1400px; margin: 0; overflow: hidden; background: var(--charcoal); }
+.fx .shot { height: 100vh; height: 100svh; }
+.scene { position: absolute; inset: 0; will-change: transform; }
+.scene img, .fx .shot .scene img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: none; }
+.shot::after { display: none; }
+
+/* the title, over the beam: a plain rectangle of see-through yellow, the title itself in a black block */
+.hung { position: absolute; left: 50%; top: var(--beam, 31%); width: min(760px, calc(100% - 2 * var(--edge))); transform: translate(-50%, -50%); }
+.hung-cloth { background: rgba(240, 224, 96, .86); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--black); padding: clamp(20px, 3vh, 32px) clamp(20px, 3vw, 40px) clamp(20px, 2.8vh, 30px); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.hotp .hung h1 { font-size: clamp(32px, min(4.2vw, 6vh), 60px); line-height: 1.3; letter-spacing: -.005em; }
+.hung .hl { background: var(--black); color: var(--white); padding: .02em .28em .08em; }
+.hung .lead { font-size: clamp(14px, 1.9vh, 17px); line-height: 1.45; max-width: 40em; text-wrap: balance; }
+
+/* the results box, see-through, under the title */
+.card { position: absolute; left: 50%; top: var(--card, 62%); width: min(720px, calc(100% - 2 * var(--edge))); transform: translateX(-50%); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: clamp(14px, 2.2vh, 22px) 18px clamp(14px, 2.2vh, 22px) clamp(20px, 2.6vw, 30px); will-change: opacity, transform; }
+.card .hi { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(14px, 2vw, 26px); row-gap: 6px; align-items: center; }
+.card .big { grid-row: 1 / span 2; font-size: clamp(60px, min(7vw, 10vh), 104px); }
+.card .says { align-self: end; font-size: clamp(17px, 2.3vh, 21px); max-width: 24em; }
+.card .hi-go { align-self: start; font-size: 14px; }
+.card .hi-go a { padding: 2px 0; }
+.card .next { width: 44px; height: 44px; }
+
+/* frosted white glass */
+.card { background: rgba(255, 255, 255, .52); color: var(--black); -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .65); }
+.card .next { color: var(--black); }
+.card a:focus-visible, .card .next:focus-visible { outline-color: var(--black); }
+
+/* the line that opens the rail: it hangs first, in the banners' own heading type, so it reads straight
+   on into each of them ("Citizens call on the United Kingdom" … "to protect the public") */
+.call { grid-column: 1 / -1; margin: 0; font: 600 clamp(28px, 2.6vw, 36px)/1.06 var(--font-serif); color: var(--white); max-width: 13em; text-wrap: balance; }
+.pin .call { flex: 0 0 auto; width: clamp(220px, 18vw, 280px); padding-top: calc(24px + clamp(14px, 2.8vh, 26px)); font-size: clamp(24px, 4vh, 34px); }
+
+/* the last stretch of the rail opens the same way: "We will deliberate further" … "with workers and communities" */
+.hotp .aside h2 { font: 600 clamp(28px, 2.6vw, 36px)/1.06 var(--font-serif); color: var(--white); margin-bottom: 6px; text-wrap: balance; }
+.pin .aside { padding-top: calc(24px + clamp(14px, 2.8vh, 26px)); }
+.hotp.pin .aside h2, .pin .aside h2 { font-size: clamp(24px, 4vh, 34px); }
+.is-more .b-head, .pin .is-more .b-head { padding-top: clamp(14px, 2.8vh, 26px); padding-bottom: 8px; }
+.is-more .b-head .colhead { margin-top: 10px; }
+
+/* an open result closes from a small cross at its top right, beside the result */
+.res-row { align-self: stretch; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.hotp .close { flex: 0 0 auto; display: grid; place-items: center; width: 44px; height: 44px; min-height: 0; margin: -8px -12px 0 0; padding: 0; background: none; color: var(--black); border: 0; opacity: .6; transition: opacity .2s ease-out, transform .3s var(--ease); }
+.hotp .close:hover { opacity: 1; filter: none; transform: rotate(90deg); }
+.close:focus-visible { opacity: 1; outline: 2px solid var(--black); outline-offset: 0; }
+
+/* the rail's stage is at least a screen tall and grows when the last banner opens, so once the rail has
+   run its course you simply scroll on down that banner and read the whole result */
+.pin .stage { height: auto; min-height: 100vh; }
+.pin .track { padding-bottom: 56px; }
+
+/* while editing, the results lie open under the title so each can be changed */
+.editing .card { position: relative; left: auto; top: auto; transform: none; margin: -40vh auto 0; opacity: 1 !important; visibility: visible !important; }
+
+@media (max-width: 700px) {
+  .card .hi { grid-template-columns: minmax(0, 1fr); }
+  .card .big { grid-row: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene, .card { will-change: auto; }
+}
+</style>
+</head>
+<body class="hotp">
+<main>
+  <header class="shot" aria-label="The People’s Charter on AI">
+    <div class="scene">
+      <img src="img/hall3-1280.jpg" srcset="img/hall3-1280.jpg 1280w, img/hall3-2560.jpg 2560w" sizes="100vw" width="2560" height="1751" alt="The hall seen from the gallery: iron beams and lamps overhead, and below them members at round tables under paper lanterns, between yellow banners reading Collective and Intelligence">
+      <div class="hung">
+        <div class="hung-cloth">
+          <h1><span class="hl" data-k="h1" data-edit="">The People's Charter on AI</span></h1>
+          <p class="lead" data-k="lead" data-edit="">On Nov 29th 2026 in Manchester, after almost 4,000 collective hours of deliberation, 80 members — a representative snapshot of the UK — developed and voted on 40 proposals</p>
+        </div>
+      </div>
+    </div>
+    <div class="hero card">
+      <div class="his"><div class="hi is-on"><p class="big" data-k="hi-73-pct" data-edit="">94%</p><p class="says" data-k="hi-73-says" data-edit="">say a human must always keep the final decision.</p><p class="hi-go"><a href="#panel-73" data-jump="73" data-k="title-73" data-edit="">Keep humans in charge</a></p></div><div class="hi"><p class="big" data-k="hi-155-pct" data-edit="">90%</p><p class="says" data-k="hi-155-says" data-edit="">say government must plan now to keep essential services running and protect critical infrastructure from AI attacks.</p><p class="hi-go"><a href="#panel-155" data-jump="155" data-k="title-155" data-edit="">Keep essential services running</a></p></div><div class="hi"><p class="big" data-k="hi-203-pct" data-edit="">90%</p><p class="says" data-k="hi-203-says" data-edit="">say the law must protect creative work, and your own voice and likeness, from AI.</p><p class="hi-go"><a href="#panel-203" data-jump="203" data-k="title-203" data-edit="">Protect creative work, voices and likenesses</a></p></div><div class="hi"><p class="big" data-k="hi-204-pct" data-edit="">82%</p><p class="says" data-k="hi-204-says" data-edit="">say government must set up a recurring citizens’ assembly on AI, advised by an expert panel.</p><p class="hi-go"><a href="#panel-204" data-jump="204" data-k="title-204" data-edit="">A recurring citizens’ assembly on AI</a></p></div><div class="hi"><p class="big" data-k="hi-272-pct" data-edit="">78%</p><p class="says" data-k="hi-272-says" data-edit="">say if AI causes a financial crash, government must protect incomes, pensions and benefits, not bail out AI companies.</p><p class="hi-go"><a href="#panel-272" data-jump="272" data-k="title-272" data-edit="">Protect incomes, not bailouts</a></p></div><div class="hi"><p class="big" data-k="hi-14-pct" data-edit="">87%</p><p class="says" data-k="hi-14-says" data-edit="">say Parliament must pass a binding AI Safety and Security Act requiring independent testing of all AI systems.</p><p class="hi-go"><a href="#panel-14" data-jump="14" data-k="title-14" data-edit="">Pass an AI Safety and Security Act</a></p></div><div class="hi"><p class="big" data-k="hi-74-pct" data-edit="">89%</p><p class="says" data-k="hi-74-says" data-edit="">say government must bring countries together to ban AI-driven biological and autonomous weapons that can target people.</p><p class="hi-go"><a href="#panel-74" data-jump="74" data-k="title-74" data-edit="">Ban AI weapons that target people</a></p></div><div class="hi"><p class="big" data-k="hi-23-pct" data-edit="">78%</p><p class="says" data-k="hi-23-says" data-edit="">say government must enforce a moratorium on new data centres until binding rules weigh their economic, environmental and social impact.</p><p class="hi-go"><a href="#panel-23" data-jump="23" data-k="title-23" data-edit="">A moratorium on new data centres</a></p></div><div class="hi"><p class="big" data-k="hi-20-pct" data-edit="">77%</p><p class="says" data-k="hi-20-says" data-edit="">say Parliament must pass a law so AI affecting children and learners is developed transparently, accountably and responsibly.</p><p class="hi-go"><a href="#panel-20" data-jump="20" data-k="title-20" data-edit="">Protect young minds by law</a></p></div></div>
+      <button class="next" type="button" aria-label="Next result"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 8.5l8 8 8-8" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button>
+    </div>
+  </header>
+
+  <div class="after">
+  <section class="hall" aria-label="The proposals, group by group">
+    <div class="stage">
+      <div class="track"><p class="call" data-k="call" data-edit="">We, the House of the People, call on Government and Parliament</p><section class="banner" id="public" aria-labelledby="h-public" style="--c:var(--mustard);--ink:var(--black);--a:var(--yellow);--d:var(--yellow)"><div class="rail" aria-hidden="true"><i></i><i></i></div><div class="cloth"><div class="col"><header class="b-head"><h2 id="h-public" data-k="h-public" data-edit="">The public</h2><p class="colhead" data-k="colhead" data-edit="">Agreed</p></header><div class="bricks"><div class="row"><div class="brick is-fav" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-73" style="--k:var(--purple);--d:var(--yellow);--f:var(--purple)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-73" data-edit="">Keep humans in charge</span><span class="vh">, one of the members’ favourite demands</span><span class="pc">94%</span></div><div class="panel" id="panel-73" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">94% of members agreed</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-73" data-edit="">The government must legislate that decision-making must not be given to AI without human scrutiny and approval. There must be robust safeguards and accountability that guarantee humans retain the final decision-making authority, straight away.</p><div class="tally"><span class="bar" role="img" aria-label="55 strongly agreed, 19 agreed, 5 not sure, 0 disagreed, 0 strongly disagreed, of 79; the line is 70%"><i class="sa" style="width:69.620%"></i><i class="ag" style="width:24.051%"></i><i class="ns" style="width:6.329%"></i><i class="d" style="width:0.000%"></i><i class="sd" style="width:0.000%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>74</b> agreed <em>(55 strongly)</em></span><span><b>5</b> not sure</span><span><b>0</b> disagreed <em>(0 strongly)</em></span></div></div><p class="meta">Proposal 73 · Risk cluster: Voters and the public</p><p class="note-row"><span class="rib" aria-hidden="true" style="--f:var(--purple)"></span><span class="note" data-k="note-73" data-edit="">Ranked first by 30 of the 79 members who ranked the 6 shortlisted proposals in this cluster.</span></p></div></div></div></div><div class="row"><div class="brick is-fav" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-155" style="--k:var(--red);--d:var(--light-blue);--f:var(--red)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-155" data-edit="">Keep essential services running</span><span class="vh">, one of the members’ favourite demands</span><span class="pc">90%</span></div><div class="panel" id="panel-155" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">90% of members agreed</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-155" data-edit="">The government must develop a plan now for keeping essential services running and protect critical infrastructure from AI attacks, and mandate service suppliers to have backups for when this infrastructure fails. This has to carry penalties and is to be put into action, within a year.</p><div class="tally"><span class="bar" role="img" aria-label="60 strongly agreed, 11 agreed, 4 not sure, 1 disagreed, 3 strongly disagreed, of 79; the line is 70%"><i class="sa" style="width:75.949%"></i><i class="ag" style="width:13.924%"></i><i class="ns" style="width:5.063%"></i><i class="d" style="width:1.266%"></i><i class="sd" style="width:3.797%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>71</b> agreed <em>(60 strongly)</em></span><span><b>4</b> not sure</span><span><b>4</b> disagreed <em>(3 strongly)</em></span></div></div><p class="meta">Proposal 155 · Risk cluster: Civilians in conflict</p><p class="note-row"><span class="rib" aria-hidden="true" style="--f:var(--red)"></span><span class="note" data-k="note-155" data-edit="">Ranked first by 62 of the 77 members who ranked the 2 shortlisted proposals in this cluster.</span></p></div></div></div></div><div class="row"><div class="brick" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-220" style="--k:var(--purple);--d:var(--yellow)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-220" data-edit="">Assess the risk of relying on foreign AI</span><span class="pc">76%</span></div><div class="panel" id="panel-220" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">76% of members agreed</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-220" data-edit="">The government must publish risk assessments reviewing the national security, socio-economic and environmental risks from the UK’s use and reliance on AI controlled by foreign companies, within a year.</p><div class="tally"><span class="bar" role="img" aria-label="28 strongly agreed, 32 agreed, 17 not sure, 2 disagreed, 0 strongly disagreed, of 79; the line is 70%"><i class="sa" style="width:35.443%"></i><i class="ag" style="width:40.506%"></i><i class="ns" style="width:21.519%"></i><i class="d" style="width:2.532%"></i><i class="sd" style="width:0.000%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>60</b> agreed <em>(28 strongly)</em></span><span><b>17</b> not sure</span><span><b>2</b> disagreed <em>(0 strongly)</em></span></div></div><p class="meta">Proposal 220 · Risk cluster: Voters and the public</p></div></div></div></div><div class="row"><div class="brick" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-97" style="--k:var(--light-blue);--d:var(--dark-green)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-97" data-edit="">Develop transparency standards for AI in public life</span><span class="pc">76%</span></div><div class="panel" id="panel-97" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">76% of members agreed</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-97" data-edit="">The government must agree a transparency standard for its own use of AI across the public sector, within a year.</p><div class="tally"><span class="bar" role="img" aria-label="26 strongly agreed, 33 agreed, 17 not sure, 1 disagreed, 1 strongly disagreed, of 78; the line is 70%"><i class="sa" style="width:33.333%"></i><i class="ag" style="width:42.308%"></i><i class="ns" style="width:21.795%"></i><i class="d" style="width:1.282%"></i><i class="sd" style="width:1.282%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>59</b> agreed <em>(26 strongly)</em></span><span><b>17</b> not sure</span><span><b>2</b> disagreed <em>(1 strongly)</em></span></div></div><p class="meta">Proposal 97 · Risk cluster: Everyone with data</p></div></div></div></div><div class="row"><div class="brick" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-212" style="--k:var(--purple);--d:var(--yellow)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-212" data-edit="">Equip public services for the AI workload</span><span class="pc">72%</span></div><div class="panel" id="panel-212" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">72% of members agreed</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-212" data-edit="">The government must ensure Public Services are equipped to cope with any increased workload due to AI generated communications, including complaints, straight away.</p><div class="tally"><span class="bar" role="img" aria-label="26 strongly agreed, 31 agreed, 12 not sure, 6 disagreed, 4 strongly disagreed, of 79; the line is 70%"><i class="sa" style="width:32.911%"></i><i class="ag" style="width:39.241%"></i><i class="ns" style="width:15.190%"></i><i class="d" style="width:7.595%"></i><i class="sd" style="width:5.063%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>57</b> agreed <em>(26 strongly)</em></span><span><b>12</b> not sure</span><span><b>10</b> disagreed <em>(4 strongly)</em></span></div></div><p class="meta">Proposal 212 · Risk cluster: Voters and the public</p></div></div></div></div></div><div class="tail swallow" aria-hidden="true"></div></div></div></section><section class="banner" id="powers" aria-labelledby="h-powers" style="--c:var(--mustard);--ink:var(--black);--a:var(--yellow);--d:var(--yellow)"><div class="rail" aria-hidden="true"><i></i><i></i></div><div class="cloth"><div class="col"><header class="b-head"><h2 id="h-powers" data-k="h-powers" data-edit="">The powers that be</h2><p class="colhead" data-k="colhead" data-edit="">Agreed</p></header><div class="bricks"><div class="row"><div class="brick is-fav" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-257" style="--k:var(--purple);--d:var(--yellow);--f:var(--purple)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-257" data-edit="">Protect elections from AI</span><span class="vh">, one of the members’ favourite demands</span><span class="pc">85%</span></div><div class="panel" id="panel-257" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">85% of members agreed</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-257" data-edit="">The government must formulate, publish and start to implement an evidence based plan for how to protect the UK from AI based interference in elections, within a year.</p><div class="tally"><span class="bar" role="img" aria-label="39 strongly agreed, 28 agreed, 8 not sure, 1 disagreed, 3 strongly disagreed, of 79; the line is 70%"><i class="sa" style="width:49.367%"></i><i class="ag" style="width:35.443%"></i><i class="ns" style="width:10.127%"></i><i class="d" style="width:1.266%"></i><i class="sd" style="width:3.797%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>67</b> agreed <em>(39 strongly)</em></span><span><b>8</b> not sure</span><span><b>4</b> disagreed <em>(3 strongly)</em></span></div></div><p class="meta">Proposal 257 · Risk cluster: Voters and the public</p><p class="note-row"><span class="rib" aria-hidden="true" style="--f:var(--purple)"></span><span class="note" data-k="note-257" data-edit="">Ranked first by 17 of the 79 members who ranked the 6 shortlisted proposals in this cluster.</span></p></div></div></div></div><div class="row"><div class="brick" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-202" style="--k:var(--purple);--d:var(--yellow)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-202" data-edit="">Keep elections run by people</span><span class="pc">84%</span></div><div class="panel" id="panel-202" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">84% of members agreed</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-202" data-edit="">The Electoral Commission and local councils must make sure elections continue to be run and overseen by people, not AI, to preserve the integrity of the process, straight away.</p><div class="tally"><span class="bar" role="img" aria-label="44 strongly agreed, 22 agreed, 11 not sure, 0 disagreed, 2 strongly disagreed, of 79; the line is 70%"><i class="sa" style="width:55.696%"></i><i class="ag" style="width:27.848%"></i><i class="ns" style="width:13.924%"></i><i class="d" style="width:0.000%"></i><i class="sd" style="width:2.532%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>66</b> agreed <em>(44 strongly)</em></span><span><b>11</b> not sure</span><span><b>2</b> disagreed <em>(2 strongly)</em></span></div></div><p class="meta">Proposal 202 · Risk cluster: Voters and the public</p></div></div></div></div><div class="row"><div class="brick is-fav" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-204" style="--k:var(--purple);--d:var(--yellow);--f:var(--purple)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-204" data-edit="">A recurring citizens’ assembly on AI</span><span class="vh">, one of the members’ favourite demands</span><span class="pc">82%</span></div><div class="panel" id="panel-204" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">82% of members agreed</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-204" data-edit="">The government must establish a recurring citizen’s assembly with an expert panel to advise them in order to understand the wants and needs of society regarding the future of AI, straight away.</p><div class="tally"><span class="bar" role="img" aria-label="47 strongly agreed, 18 agreed, 10 not sure, 1 disagreed, 3 strongly disagreed, of 79; the line is 70%"><i class="sa" style="width:59.494%"></i><i class="ag" style="width:22.785%"></i><i class="ns" style="width:12.658%"></i><i class="d" style="width:1.266%"></i><i class="sd" style="width:3.797%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>65</b> agreed <em>(47 strongly)</em></span><span><b>10</b> not sure</span><span><b>4</b> disagreed <em>(3 strongly)</em></span></div></div><p class="meta">Proposal 204 · Risk cluster: Voters and the public</p><p class="note-row"><span class="rib" aria-hidden="true" style="--f:var(--purple)"></span><span class="note" data-k="note-204" data-edit="">Ranked first by 20 of the 79 members who ranked the 6 shortlisted proposals in this cluster.</span></p></div></div></div></div><div class="row"><div class="brick" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-260" style="--k:var(--purple);--d:var(--yellow)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-260" data-edit="">Declare AI money in politics</span><span class="pc">80%</span></div><div class="panel" id="panel-260" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">80% of members agreed</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-260" data-edit="">The government must require elected officials, political parties, candidates and government bodies to publicly declare all benefits, and conditions associated, from AI technology companies or individuals with penalties for non-disclosure, before the next election.</p><div class="tally"><span class="bar" role="img" aria-label="40 strongly agreed, 23 agreed, 14 not sure, 0 disagreed, 2 strongly disagreed, of 79; the line is 70%"><i class="sa" style="width:50.633%"></i><i class="ag" style="width:29.114%"></i><i class="ns" style="width:17.722%"></i><i class="d" style="width:0.000%"></i><i class="sd" style="width:2.532%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>63</b> agreed <em>(40 strongly)</em></span><span><b>14</b> not sure</span><span><b>2</b> disagreed <em>(2 strongly)</em></span></div></div><p class="meta">Proposal 260 · Risk cluster: Voters and the public</p></div></div></div></div><div class="row"><div class="brick" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-88" style="--k:var(--purple);--d:var(--yellow)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-88" data-edit="">Implement the AI Convention in every sector</span><span class="pc">71%</span></div><div class="panel" id="panel-88" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">71% of members agreed</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-88" data-edit="">Parliament must implement the European Council's Framework Convention on Artificial Intelligence and ensure it applies to all sectors and industries, within a year.</p><div class="tally"><span class="bar" role="img" aria-label="32 strongly agreed, 24 agreed, 14 not sure, 5 disagreed, 4 strongly disagreed, of 79; the line is 70%"><i class="sa" style="width:40.506%"></i><i class="ag" style="width:30.380%"></i><i class="ns" style="width:17.722%"></i><i class="d" style="width:6.329%"></i><i class="sd" style="width:5.063%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>56</b> agreed <em>(32 strongly)</em></span><span><b>14</b> not sure</span><span><b>9</b> disagreed <em>(4 strongly)</em></span></div></div><p class="meta">Proposal 88 · Risk cluster: Voters and the public</p></div></div></div></div></div><div class="tail point" aria-hidden="true"></div></div></div></section><section class="banner" id="bodies" aria-labelledby="h-bodies" style="--c:var(--mustard);--ink:var(--black);--a:var(--yellow);--d:var(--yellow)"><div class="rail" aria-hidden="true"><i></i><i></i></div><div class="cloth"><div class="col"><header class="b-head"><h2 id="h-bodies" data-k="h-bodies" data-edit="">The bodies meant to check</h2><p class="colhead" data-k="colhead" data-edit="">Agreed</p></header><div class="bricks"><div class="row"><div class="brick" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-14" style="--k:var(--dark-green);--d:var(--yellow)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-14" data-edit="">Pass an AI Safety and Security Act</span><span class="pc">87%</span></div><div class="panel" id="panel-14" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">87% of members agreed</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-14" data-edit="">Parliament must pass a binding AI Safety and Security Act requiring independent testing and regulation of all AI systems operating within the UK (both existing and future), within a year.</p><div class="tally"><span class="bar" role="img" aria-label="44 strongly agreed, 24 agreed, 6 not sure, 3 disagreed, 1 strongly disagreed, of 78; the line is 70%"><i class="sa" style="width:56.410%"></i><i class="ag" style="width:30.769%"></i><i class="ns" style="width:7.692%"></i><i class="d" style="width:3.846%"></i><i class="sd" style="width:1.282%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>68</b> agreed <em>(44 strongly)</em></span><span><b>6</b> not sure</span><span><b>4</b> disagreed <em>(1 strongly)</em></span></div></div><p class="meta">Proposal 14 · Risk cluster: The bodies meant to check</p></div></div></div></div><div class="row"><div class="brick" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-197" style="--k:var(--dark-green);--d:var(--yellow)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-197" data-edit="">Fight AI crime</span><span class="pc">87%</span></div><div class="panel" id="panel-197" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">87% of members agreed</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-197" data-edit="">UK Intelligence Service must protect the public from AI-related crimes and the government needs a national cybersecurity task force to regulate the sector and hold both companies and individuals accountable, straight away.</p><div class="tally"><span class="bar" role="img" aria-label="54 strongly agreed, 14 agreed, 7 not sure, 1 disagreed, 2 strongly disagreed, of 78; the line is 70%"><i class="sa" style="width:69.231%"></i><i class="ag" style="width:17.949%"></i><i class="ns" style="width:8.974%"></i><i class="d" style="width:1.282%"></i><i class="sd" style="width:2.564%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>68</b> agreed <em>(54 strongly)</em></span><span><b>7</b> not sure</span><span><b>3</b> disagreed <em>(2 strongly)</em></span></div></div><p class="meta">Proposal 197 · Risk cluster: The bodies meant to check</p></div></div></div></div><div class="row"><div class="brick" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-141" style="--k:var(--dark-green);--d:var(--yellow)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-141" data-edit="">Let AISI test and ban software</span><span class="pc">83%</span></div><div class="panel" id="panel-141" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">83% of members agreed</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-141" data-edit="">The government must appoint an independent authority (AISI) to have the ability to test, retest and prohibit any AI software operating within the UK, straight away.</p><div class="tally"><span class="bar" role="img" aria-label="36 strongly agreed, 29 agreed, 8 not sure, 4 disagreed, 1 strongly disagreed, of 78; the line is 70%"><i class="sa" style="width:46.154%"></i><i class="ag" style="width:37.179%"></i><i class="ns" style="width:10.256%"></i><i class="d" style="width:5.128%"></i><i class="sd" style="width:1.282%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>65</b> agreed <em>(36 strongly)</em></span><span><b>8</b> not sure</span><span><b>5</b> disagreed <em>(1 strongly)</em></span></div></div><p class="meta">Proposal 141 · Risk cluster: The bodies meant to check</p></div></div></div></div><div class="row"><div class="brick" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-137" style="--k:var(--dark-green);--d:var(--yellow)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-137" data-edit="">Test AI in public contracts</span><span class="pc">82%</span></div><div class="panel" id="panel-137" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">82% of members agreed</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-137" data-edit="">Parliament must require the rigorous testing of AI programming of all new local and national government contracts, as well as ongoing regular independent scrutiny of the programs to ensure they remain fit for purpose, within a year.</p><div class="tally"><span class="bar" role="img" aria-label="38 strongly agreed, 26 agreed, 13 not sure, 1 disagreed, 0 strongly disagreed, of 78; the line is 70%"><i class="sa" style="width:48.718%"></i><i class="ag" style="width:33.333%"></i><i class="ns" style="width:16.667%"></i><i class="d" style="width:1.282%"></i><i class="sd" style="width:0.000%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>64</b> agreed <em>(38 strongly)</em></span><span><b>13</b> not sure</span><span><b>1</b> disagreed <em>(0 strongly)</em></span></div></div><p class="meta">Proposal 137 · Risk cluster: The bodies meant to check</p></div></div></div></div><div class="row"><div class="brick is-fav" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-19" style="--k:var(--dark-green);--d:var(--yellow);--f:var(--dark-green)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-19" data-edit="">Give a regulator the off switch</span><span class="vh">, one of the members’ favourite demands</span><span class="pc">81%</span></div><div class="panel" id="panel-19" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">81% of members agreed</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-19" data-edit="">The government must form a new regulatory body to enforce the AI Safety and Security Act with the power to disable any AI software operating within the UK, within a year.</p><div class="tally"><span class="bar" role="img" aria-label="39 strongly agreed, 24 agreed, 10 not sure, 3 disagreed, 2 strongly disagreed, of 78; the line is 70%"><i class="sa" style="width:50.000%"></i><i class="ag" style="width:30.769%"></i><i class="ns" style="width:12.821%"></i><i class="d" style="width:3.846%"></i><i class="sd" style="width:2.564%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>63</b> agreed <em>(39 strongly)</em></span><span><b>10</b> not sure</span><span><b>5</b> disagreed <em>(2 strongly)</em></span></div></div><p class="meta">Proposal 19 · Risk cluster: The bodies meant to check</p><p class="note-row"><span class="rib" aria-hidden="true" style="--f:var(--dark-green)"></span><span class="note" data-k="note-19" data-edit="">Ranked first by 17 of the 78 members who ranked the 6 shortlisted proposals in this cluster.</span></p></div></div></div></div><div class="row"><div class="brick" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-60" style="--k:var(--dark-green);--d:var(--yellow)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-60" data-edit="">License every AI system</span><span class="pc">74%</span></div><div class="panel" id="panel-60" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">74% of members agreed</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-60" data-edit="">The government must require AI systems to be licensed and registered, with a licence for each new program released commercially and the organisations held responsible.</p><div class="tally"><span class="bar" role="img" aria-label="30 strongly agreed, 28 agreed, 14 not sure, 4 disagreed, 2 strongly disagreed, of 78; the line is 70%"><i class="sa" style="width:38.462%"></i><i class="ag" style="width:35.897%"></i><i class="ns" style="width:17.949%"></i><i class="d" style="width:5.128%"></i><i class="sd" style="width:2.564%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>58</b> agreed <em>(30 strongly)</em></span><span><b>14</b> not sure</span><span><b>6</b> disagreed <em>(2 strongly)</em></span></div></div><p class="meta">Proposal 60 · Risk cluster: The bodies meant to check</p></div></div></div></div><div class="row"><div class="brick" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-233" style="--k:var(--dark-green);--d:var(--yellow)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-233" data-edit="">A watchdog and a yearly audit</span><span class="pc">71%</span></div><div class="panel" id="panel-233" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">71% of members agreed</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-233" data-edit="">The government must create two new bodies: 1) a watchdog with statutory powers to oversee AI threats, safety and resilience and 2) a regulator to produce and accessibly share a yearly audit of the full range of costs and benefits associated with AI, within a year.</p><div class="tally"><span class="bar" role="img" aria-label="28 strongly agreed, 27 agreed, 12 not sure, 8 disagreed, 3 strongly disagreed, of 78; the line is 70%"><i class="sa" style="width:35.897%"></i><i class="ag" style="width:34.615%"></i><i class="ns" style="width:15.385%"></i><i class="d" style="width:10.256%"></i><i class="sd" style="width:3.846%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>55</b> agreed <em>(28 strongly)</em></span><span><b>12</b> not sure</span><span><b>11</b> disagreed <em>(3 strongly)</em></span></div></div><p class="meta">Proposal 233 · Risk cluster: The bodies meant to check</p></div></div></div></div></div><div class="tail zig" aria-hidden="true"></div></div></div></section><section class="banner" id="work" aria-labelledby="h-work" style="--c:var(--mustard);--ink:var(--black);--a:var(--yellow);--d:var(--yellow)"><div class="rail" aria-hidden="true"><i></i><i></i></div><div class="cloth"><div class="col"><header class="b-head"><h2 id="h-work" data-k="h-work" data-edit="">People at work</h2><p class="colhead" data-k="colhead" data-edit="">Agreed</p></header><div class="bricks"><div class="row"><div class="brick is-fav" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-203" style="--k:var(--orange);--d:var(--dark-blue);--f:var(--orange)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-203" data-edit="">Protect creative work, voices and likenesses</span><span class="vh">, one of the members’ favourite demands</span><span class="pc">90%</span></div><div class="panel" id="panel-203" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">90% of members agreed</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-203" data-edit="">Parliament must legislate to stop AI infringing copyright and to protect people's creative work, including a new right over your own voice and likeness, straight away.</p><div class="tally"><span class="bar" role="img" aria-label="44 strongly agreed, 26 agreed, 4 not sure, 1 disagreed, 3 strongly disagreed, of 78; the line is 70%"><i class="sa" style="width:56.410%"></i><i class="ag" style="width:33.333%"></i><i class="ns" style="width:5.128%"></i><i class="d" style="width:1.282%"></i><i class="sd" style="width:3.846%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>70</b> agreed <em>(44 strongly)</em></span><span><b>4</b> not sure</span><span><b>4</b> disagreed <em>(3 strongly)</em></span></div></div><p class="meta">Proposal 203 · Risk cluster: People at work</p><p class="note-row"><span class="rib" aria-hidden="true" style="--f:var(--orange)"></span><span class="note" data-k="note-203" data-edit="">Ranked first by 24 of the 78 members who ranked the 4 shortlisted proposals in this cluster.</span></p></div></div></div></div><div class="row"><div class="brick" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-272" style="--k:var(--orange);--d:var(--dark-blue)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-272" data-edit="">Protect incomes, not bailouts</span><span class="pc">78%</span></div><div class="panel" id="panel-272" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">78% of members agreed</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-272" data-edit="">The government must, in the event of a financial crash caused by AI, act to protect incomes, pensions and benefits and not to prioritise bailing out AI companies and financial institutions, straight away.</p><div class="tally"><span class="bar" role="img" aria-label="40 strongly agreed, 22 agreed, 8 not sure, 5 disagreed, 4 strongly disagreed, of 79; the line is 70%"><i class="sa" style="width:50.633%"></i><i class="ag" style="width:27.848%"></i><i class="ns" style="width:10.127%"></i><i class="d" style="width:6.329%"></i><i class="sd" style="width:5.063%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>62</b> agreed <em>(40 strongly)</em></span><span><b>8</b> not sure</span><span><b>9</b> disagreed <em>(4 strongly)</em></span></div></div><p class="meta">Proposal 272 · Risk cluster: People at work</p></div></div></div></div><div class="row"><div class="brick" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-118" style="--k:var(--orange);--d:var(--dark-blue)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-118" data-edit="">Stop AI discrimination</span><span class="pc">73%</span></div><div class="panel" id="panel-118" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">73% of members agreed</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-118" data-edit="">AI companies must ensure their AI systems do not discriminate against people with any of the 9 protected characteristics and be required to actively support accessibility for all, and particularly those with additional barriers, straight away.</p><div class="tally"><span class="bar" role="img" aria-label="36 strongly agreed, 21 agreed, 14 not sure, 3 disagreed, 4 strongly disagreed, of 78; the line is 70%"><i class="sa" style="width:46.154%"></i><i class="ag" style="width:26.923%"></i><i class="ns" style="width:17.949%"></i><i class="d" style="width:3.846%"></i><i class="sd" style="width:5.128%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>57</b> agreed <em>(36 strongly)</em></span><span><b>14</b> not sure</span><span><b>7</b> disagreed <em>(4 strongly)</em></span></div></div><p class="meta">Proposal 118 · Risk cluster: People at work</p></div></div></div></div><div class="row"><div class="brick" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-98" style="--k:var(--orange);--d:var(--dark-blue)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-98" data-edit="">Stop the NHS losing skills to AI</span><span class="pc">71%</span></div><div class="panel" id="panel-98" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">71% of members agreed</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-98" data-edit="">The NHS must avoid deskilling due to deploying clinical AI. This involves retaining clinical professionals responsible for human oversight in areas where they deploy AI and ongoing training of clinicians to still be capable of working without AI, straight away.</p><div class="tally"><span class="bar" role="img" aria-label="33 strongly agreed, 23 agreed, 9 not sure, 7 disagreed, 7 strongly disagreed, of 79; the line is 70%"><i class="sa" style="width:41.772%"></i><i class="ag" style="width:29.114%"></i><i class="ns" style="width:11.392%"></i><i class="d" style="width:8.861%"></i><i class="sd" style="width:8.861%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>56</b> agreed <em>(33 strongly)</em></span><span><b>9</b> not sure</span><span><b>14</b> disagreed <em>(7 strongly)</em></span></div></div><p class="meta">Proposal 98 · Risk cluster: People at work</p></div></div></div></div></div><div class="tail swallow" aria-hidden="true"></div></div></div></section><section class="banner" id="world" aria-labelledby="h-world" style="--c:var(--mustard);--ink:var(--black);--a:var(--yellow);--d:var(--yellow)"><div class="rail" aria-hidden="true"><i></i><i></i></div><div class="cloth"><div class="col"><header class="b-head"><h2 id="h-world" data-k="h-world" data-edit="">The international stage</h2><p class="colhead" data-k="colhead" data-edit="">Agreed</p></header><div class="bricks"><div class="row"><div class="brick" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-74" style="--k:var(--red);--d:var(--light-blue)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-74" data-edit="">Ban AI weapons that target people</span><span class="pc">89%</span></div><div class="panel" id="panel-74" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">89% of members agreed</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-74" data-edit="">Countries together must agree to a ban on developing and using AI-driven biological and autonomous weapons capable of selecting and targeting humans. This must be backed by strict enforcement measures and severe penalties for any country or non-state actor found violating the agreement, within a year.</p><div class="tally"><span class="bar" role="img" aria-label="52 strongly agreed, 18 agreed, 5 not sure, 1 disagreed, 3 strongly disagreed, of 79; the line is 70%"><i class="sa" style="width:65.823%"></i><i class="ag" style="width:22.785%"></i><i class="ns" style="width:6.329%"></i><i class="d" style="width:1.266%"></i><i class="sd" style="width:3.797%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>70</b> agreed <em>(52 strongly)</em></span><span><b>5</b> not sure</span><span><b>4</b> disagreed <em>(3 strongly)</em></span></div></div><p class="meta">Proposal 74 · Risk cluster: Civilians in conflict</p></div></div></div></div><div class="row"><div class="brick" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-133" style="--k:var(--red);--d:var(--light-blue)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-133" data-edit="">A treaty to control AI in war</span><span class="pc">82%</span></div><div class="panel" id="panel-133" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">82% of members agreed</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-133" data-edit="">Countries together must establish an international treaty that ensures ultimate control and accountability over autonomous weapons and all AI systems used in warfare with clearly defined limits on their capabilities.</p><div class="tally"><span class="bar" role="img" aria-label="43 strongly agreed, 22 agreed, 9 not sure, 3 disagreed, 2 strongly disagreed, of 79; the line is 70%"><i class="sa" style="width:54.430%"></i><i class="ag" style="width:27.848%"></i><i class="ns" style="width:11.392%"></i><i class="d" style="width:3.797%"></i><i class="sd" style="width:2.532%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>65</b> agreed <em>(43 strongly)</em></span><span><b>9</b> not sure</span><span><b>5</b> disagreed <em>(2 strongly)</em></span></div></div><p class="meta">Proposal 133 · Risk cluster: Civilians in conflict</p></div></div></div></div><div class="row"><div class="brick is-fav" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-13" style="--k:var(--dark-green);--d:var(--yellow);--f:var(--dark-green)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-13" data-edit="">Lead a global AI body</span><span class="vh">, one of the members’ favourite demands</span><span class="pc">74%</span></div><div class="panel" id="panel-13" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">74% of members agreed</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-13" data-edit="">The government must call for global cooperation on AI and lead on establishing an independent body with global reach and regulatory powers, prioritising treaties and other agreements on safe the development and use of AI, straight away.</p><div class="tally"><span class="bar" role="img" aria-label="40 strongly agreed, 18 agreed, 14 not sure, 4 disagreed, 2 strongly disagreed, of 78; the line is 70%"><i class="sa" style="width:51.282%"></i><i class="ag" style="width:23.077%"></i><i class="ns" style="width:17.949%"></i><i class="d" style="width:5.128%"></i><i class="sd" style="width:2.564%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>58</b> agreed <em>(40 strongly)</em></span><span><b>14</b> not sure</span><span><b>6</b> disagreed <em>(2 strongly)</em></span></div></div><p class="meta">Proposal 13 · Risk cluster: The bodies meant to check</p><p class="note-row"><span class="rib" aria-hidden="true" style="--f:var(--dark-green)"></span><span class="note" data-k="note-13" data-edit="">Ranked first by 17 of the 78 members who ranked the 6 shortlisted proposals in this cluster.</span></p></div></div></div></div></div><div class="tail point" aria-hidden="true"></div></div></div></section><section class="banner" id="datacentres" aria-labelledby="h-datacentres" style="--c:var(--mustard);--ink:var(--black);--a:var(--yellow);--d:var(--yellow)"><div class="rail" aria-hidden="true"><i></i><i></i></div><div class="cloth"><div class="col"><header class="b-head"><h2 id="h-datacentres" data-k="h-datacentres" data-edit="">Data centres</h2><p class="colhead" data-k="colhead" data-edit="">Agreed</p></header><div class="bricks"><div class="row"><div class="brick is-fav" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-23" style="--k:var(--light-blue);--d:var(--dark-green);--f:var(--light-blue)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-23" data-edit="">A moratorium on new data centres</span><span class="vh">, one of the members’ favourite demands</span><span class="pc">78%</span></div><div class="panel" id="panel-23" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">78% of members agreed</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-23" data-edit="">The government must enforce a moratorium on new data centres until they are reclassified with legally binding construction criteria, which factors in economic, environmental and social impacts, as well as recommendations from people's assemblies, straight away.</p><div class="tally"><span class="bar" role="img" aria-label="37 strongly agreed, 24 agreed, 11 not sure, 2 disagreed, 4 strongly disagreed, of 78; the line is 70%"><i class="sa" style="width:47.436%"></i><i class="ag" style="width:30.769%"></i><i class="ns" style="width:14.103%"></i><i class="d" style="width:2.564%"></i><i class="sd" style="width:5.128%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>61</b> agreed <em>(37 strongly)</em></span><span><b>11</b> not sure</span><span><b>6</b> disagreed <em>(4 strongly)</em></span></div></div><p class="meta">Proposal 23 · Risk cluster: Everyone with data</p><p class="note-row"><span class="rib" aria-hidden="true" style="--f:var(--light-blue)"></span><span class="note" data-k="note-23" data-edit="">Ranked first by 24 of the 79 members who ranked the 4 shortlisted proposals in this cluster.</span></p></div></div></div></div><div class="row"><div class="brick" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-147" style="--k:var(--light-blue);--d:var(--dark-green)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-147" data-edit="">Plan for data centre failure</span><span class="pc">76%</span></div><div class="panel" id="panel-147" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">76% of members agreed</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-147" data-edit="">The government must establish a mitigation plan - prioritising local people over data centres - to manage or repurpose them after an economic crash, power outage or water shortage, by 2030.</p><div class="tally"><span class="bar" role="img" aria-label="30 strongly agreed, 29 agreed, 14 not sure, 3 disagreed, 2 strongly disagreed, of 78; the line is 70%"><i class="sa" style="width:38.462%"></i><i class="ag" style="width:37.179%"></i><i class="ns" style="width:17.949%"></i><i class="d" style="width:3.846%"></i><i class="sd" style="width:2.564%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>59</b> agreed <em>(30 strongly)</em></span><span><b>14</b> not sure</span><span><b>5</b> disagreed <em>(2 strongly)</em></span></div></div><p class="meta">Proposal 147 · Risk cluster: Everyone with data</p></div></div></div></div><div class="row"><div class="brick" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-107" style="--k:var(--light-blue);--d:var(--dark-green)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-107" data-edit="">Run data centres on renewables</span><span class="pc">71%</span></div><div class="panel" id="panel-107" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">71% of members agreed</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-107" data-edit="">Parliament and local councils must ensure all land-based data centres use 100% renewable energy, work toward a net-zero target and consider off-shore locations, with more efficient cooling strategies, straight away.</p><div class="tally"><span class="bar" role="img" aria-label="30 strongly agreed, 25 agreed, 14 not sure, 3 disagreed, 6 strongly disagreed, of 78; the line is 70%"><i class="sa" style="width:38.462%"></i><i class="ag" style="width:32.051%"></i><i class="ns" style="width:17.949%"></i><i class="d" style="width:3.846%"></i><i class="sd" style="width:7.692%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>55</b> agreed <em>(30 strongly)</em></span><span><b>14</b> not sure</span><span><b>9</b> disagreed <em>(6 strongly)</em></span></div></div><p class="meta">Proposal 107 · Risk cluster: Everyone with data</p></div></div></div></div></div><div class="tail zig" aria-hidden="true"></div></div></div></section><section class="banner" id="children" aria-labelledby="h-children" style="--c:var(--mustard);--ink:var(--black);--a:var(--yellow);--d:var(--yellow)"><div class="rail" aria-hidden="true"><i></i><i></i></div><div class="cloth"><div class="col"><header class="b-head"><h2 id="h-children" data-k="h-children" data-edit="">Children and learners</h2><p class="colhead" data-k="colhead" data-edit="">Agreed</p></header><div class="bricks"><div class="row"><div class="brick" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-213" style="--k:var(--purple);--d:var(--yellow)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-213" data-edit="">Make AI show its sources and vested interests</span><span class="pc">89%</span></div><div class="panel" id="panel-213" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">89% of members agreed</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-213" data-edit="">A regulator must through punitive measures or individual culpability make sure the information AI gives people is not misleading: AI searches must show their sources on request, and answers must disclose any commercial deals, advertising or political interests, straight away.</p><div class="tally"><span class="bar" role="img" aria-label="43 strongly agreed, 27 agreed, 7 not sure, 0 disagreed, 2 strongly disagreed, of 79; the line is 70%"><i class="sa" style="width:54.430%"></i><i class="ag" style="width:34.177%"></i><i class="ns" style="width:8.861%"></i><i class="d" style="width:0.000%"></i><i class="sd" style="width:2.532%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>70</b> agreed <em>(43 strongly)</em></span><span><b>7</b> not sure</span><span><b>2</b> disagreed <em>(2 strongly)</em></span></div></div><p class="meta">Proposal 213 · Risk cluster: Voters and the public</p></div></div></div></div><div class="row"><div class="brick" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-271" style="--k:var(--pink);--d:var(--dark-red)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-271" data-edit="">Launch a public AI misinformation campaign</span><span class="pc">82%</span></div><div class="panel" id="panel-271" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">82% of members agreed</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-271" data-edit="">The government must run a widespread public information campaign, adapted to adults and children, to raise awareness of AI misinformation, manipulation and AI scams and fraud.</p><div class="tally"><span class="bar" role="img" aria-label="35 strongly agreed, 28 agreed, 11 not sure, 2 disagreed, 1 strongly disagreed, of 77; the line is 70%"><i class="sa" style="width:45.455%"></i><i class="ag" style="width:36.364%"></i><i class="ns" style="width:14.286%"></i><i class="d" style="width:2.597%"></i><i class="sd" style="width:1.299%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>63</b> agreed <em>(35 strongly)</em></span><span><b>11</b> not sure</span><span><b>3</b> disagreed <em>(1 strongly)</em></span></div></div><p class="meta">Proposal 271 · Risk cluster: Children and learners</p></div></div></div></div><div class="row"><div class="brick is-fav" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-20" style="--k:var(--pink);--d:var(--dark-red);--f:var(--pink)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-20" data-edit="">Protect young minds by law</span><span class="vh">, one of the members’ favourite demands</span><span class="pc">77%</span></div><div class="panel" id="panel-20" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">77% of members agreed</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-20" data-edit="">Parliament must enact a law to ensure transparent, accountable and responsible development of AI models affecting children, learners across all ages and future generations, reflecting evidence-based research on the impact on the human brain, within a year.</p><div class="tally"><span class="bar" role="img" aria-label="39 strongly agreed, 20 agreed, 13 not sure, 3 disagreed, 2 strongly disagreed, of 77; the line is 70%"><i class="sa" style="width:50.649%"></i><i class="ag" style="width:25.974%"></i><i class="ns" style="width:16.883%"></i><i class="d" style="width:3.896%"></i><i class="sd" style="width:2.597%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>59</b> agreed <em>(39 strongly)</em></span><span><b>13</b> not sure</span><span><b>5</b> disagreed <em>(2 strongly)</em></span></div></div><p class="meta">Proposal 20 · Risk cluster: Children and learners</p><p class="note-row"><span class="rib" aria-hidden="true" style="--f:var(--pink)"></span><span class="note" data-k="note-20" data-edit="">Ranked first by 33 of the 78 members who ranked the 4 shortlisted proposals in this cluster.</span></p></div></div></div></div></div><div class="tail swallow" aria-hidden="true"></div></div></div></section><div class="aside"><h2 id="h-more" data-k="more-lead" data-edit="">We also call on them</h2><p data-k="t-more-1" data-edit="">Under 70% said yes, but few said no. Many were not sure yet. Leave out the not-sures and all nine pass 70%.</p><p data-k="t-more-2" data-edit="">They stay in the People’s Charter on AI, kept apart from the rest, and are being taken to workers’ assemblies and communities to build the case further.</p><p data-k="t-more-3" data-edit="">Some were members’ first choice: 24 ranked the AI Wealth Fund top of its cluster, and 21 chose public open-source AI.</p></div><section class="banner is-more" id="more" aria-labelledby="h-more h-more2" style="--c:var(--white);--ink:var(--black);--a:var(--yellow)"><div class="rail" aria-hidden="true"><i></i><i></i></div><div class="cloth"><div class="col"><header class="b-head"><h2 id="h-more2" data-k="h-more2" data-edit="">to begin work on these</h2><p class="colhead" data-k="colhead-more" data-edit="">Agreed, of those who were sure</p></header><div class="bricks"><div class="row"><div class="brick" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-274" style="--k:var(--light-blue);--d:var(--dark-green)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-274" data-edit="">Build public open-source AI</span><span class="pc">90%</span></div><div class="panel" id="panel-274" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">68% of members agreed</span> <span class="res2">90% of those who were sure</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-274" data-edit="">The government must lead a national transition away from dependence on closed-source AI models; it must have developed publicly owned open-source AI models, by 2030.</p><div class="tally"><span class="bar" role="img" aria-label="26 strongly agreed, 27 agreed, 19 not sure, 3 disagreed, 3 strongly disagreed, of 78; the line is 70%"><i class="sa" style="width:33.333%"></i><i class="ag" style="width:34.615%"></i><i class="ns" style="width:24.359%"></i><i class="d" style="width:3.846%"></i><i class="sd" style="width:3.846%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>53</b> agreed <em>(26 strongly)</em></span><span><b>19</b> not sure</span><span><b>6</b> disagreed <em>(3 strongly)</em></span></div></div><p class="meta">Proposal 274 · Risk cluster: Everyone with data</p><p class="note" data-k="note-274" data-edit="">Ranked first by 21 of the 79 members who ranked the 4 shortlisted proposals in this cluster.</p></div></div></div></div><div class="row"><div class="brick" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-253" style="--k:var(--pink);--d:var(--dark-red)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-253" data-edit="">Teach critical thinking</span><span class="pc">88%</span></div><div class="panel" id="panel-253" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">64% of members agreed</span> <span class="res2">88% of those who were sure</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-253" data-edit="">An independent committee, made up of educators, experts and citizens, materially supported by the government, must design and develop an education-focused framework on the safe and effective use of AI, prioritising human critical thinking, within a year.</p><div class="tally"><span class="bar" role="img" aria-label="24 strongly agreed, 25 agreed, 21 not sure, 5 disagreed, 2 strongly disagreed, of 77; the line is 70%"><i class="sa" style="width:31.169%"></i><i class="ag" style="width:32.468%"></i><i class="ns" style="width:27.273%"></i><i class="d" style="width:6.494%"></i><i class="sd" style="width:2.597%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>49</b> agreed <em>(24 strongly)</em></span><span><b>21</b> not sure</span><span><b>7</b> disagreed <em>(2 strongly)</em></span></div></div><p class="meta">Proposal 253 · Risk cluster: Children and learners</p><p class="note" data-k="note-253" data-edit="">Ranked first by 14 of the 78 members who ranked the 4 shortlisted proposals in this cluster.</p></div></div></div></div><div class="row"><div class="brick" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-24" style="--k:var(--pink);--d:var(--dark-red)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-24" data-edit="">Train staff in AI safety</span><span class="pc">88%</span></div><div class="panel" id="panel-24" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">57% of members agreed</span> <span class="res2">88% of those who were sure</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-24" data-edit="">Employers must introduce AI and LLM awareness and safety policies, within a year. Such policies should outline the pros and cons of AI, and if an employer incorporates AI into its everyday operations, mandate AI and LLM safety training for its employees.</p><div class="tally"><span class="bar" role="img" aria-label="18 strongly agreed, 26 agreed, 27 not sure, 6 disagreed, 0 strongly disagreed, of 77; the line is 70%"><i class="sa" style="width:23.377%"></i><i class="ag" style="width:33.766%"></i><i class="ns" style="width:35.065%"></i><i class="d" style="width:7.792%"></i><i class="sd" style="width:0.000%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>44</b> agreed <em>(18 strongly)</em></span><span><b>27</b> not sure</span><span><b>6</b> disagreed <em>(0 strongly)</em></span></div></div><p class="meta">Proposal 24 · Risk cluster: Children and learners</p><p class="note" data-k="note-24" data-edit="">Ranked first by 9 of the 78 members who ranked the 4 shortlisted proposals in this cluster.</p></div></div></div></div><div class="row"><div class="brick" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-27" style="--k:var(--purple);--d:var(--yellow)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-27" data-edit="">Let people switch AI off</span><span class="pc">87%</span></div><div class="panel" id="panel-27" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">66% of members agreed</span> <span class="res2">87% of those who were sure</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-27" data-edit="">A regulator must give people the right to enable/disable AI features in products, services and commercial applications, and be given adequate information on the consequences of doing so in order to make an informed decision, straight away.</p><div class="tally"><span class="bar" role="img" aria-label="30 strongly agreed, 22 agreed, 19 not sure, 3 disagreed, 5 strongly disagreed, of 79; the line is 70%"><i class="sa" style="width:37.975%"></i><i class="ag" style="width:27.848%"></i><i class="ns" style="width:24.051%"></i><i class="d" style="width:3.797%"></i><i class="sd" style="width:6.329%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>52</b> agreed <em>(30 strongly)</em></span><span><b>19</b> not sure</span><span><b>8</b> disagreed <em>(5 strongly)</em></span></div></div><p class="meta">Proposal 27 · Risk cluster: Voters and the public</p></div></div></div></div><div class="row"><div class="brick is-fav" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-103" style="--k:var(--orange);--d:var(--dark-blue);--f:var(--orange)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-103" data-edit="">Create an AI Wealth Fund</span><span class="vh">, one of the members’ favourite demands</span><span class="pc">85%</span></div><div class="panel" id="panel-103" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">68% of members agreed</span> <span class="res2">85% of those who were sure</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-103" data-edit="">The government must create a UK AI Wealth Fund, funded by companies benefitting from AI, designed to support employment, upskilling and the transition to an AI economy in a just society, managed in conjunctions with stakeholders, before the next election.</p><div class="tally"><span class="bar" role="img" aria-label="27 strongly agreed, 26 agreed, 16 not sure, 8 disagreed, 1 strongly disagreed, of 78; the line is 70%"><i class="sa" style="width:34.615%"></i><i class="ag" style="width:33.333%"></i><i class="ns" style="width:20.513%"></i><i class="d" style="width:10.256%"></i><i class="sd" style="width:1.282%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>53</b> agreed <em>(27 strongly)</em></span><span><b>16</b> not sure</span><span><b>9</b> disagreed <em>(1 strongly)</em></span></div></div><p class="meta">Proposal 103 · Risk cluster: People at work</p><p class="note-row"><span class="rib" aria-hidden="true" style="--f:var(--orange)"></span><span class="note" data-k="note-103" data-edit="">Ranked first by 24 of the 78 members who ranked the 4 shortlisted proposals in this cluster.</span></p></div></div></div></div><div class="row"><div class="brick" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-184" style="--k:var(--orange);--d:var(--dark-blue)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-184" data-edit="">Plan for workers first</span><span class="pc">84%</span></div><div class="panel" id="panel-184" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">68% of members agreed</span> <span class="res2">84% of those who were sure</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-184" data-edit="">Employers must continually assess the consequences of AI implementation and plan for the effects of AI on their workforce, prioritising worker wellbeing. This should be done in consultation with employees, straight away.</p><div class="tally"><span class="bar" role="img" aria-label="27 strongly agreed, 27 agreed, 15 not sure, 4 disagreed, 6 strongly disagreed, of 79; the line is 70%"><i class="sa" style="width:34.177%"></i><i class="ag" style="width:34.177%"></i><i class="ns" style="width:18.987%"></i><i class="d" style="width:5.063%"></i><i class="sd" style="width:7.595%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>54</b> agreed <em>(27 strongly)</em></span><span><b>15</b> not sure</span><span><b>10</b> disagreed <em>(6 strongly)</em></span></div></div><p class="meta">Proposal 184 · Risk cluster: People at work</p><p class="note" data-k="note-184" data-edit="">Ranked first by 9 of the 78 members who ranked the 4 shortlisted proposals in this cluster.</p></div></div></div></div><div class="row"><div class="brick" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-144" style="--k:var(--light-blue);--d:var(--dark-green)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-144" data-edit="">Allow opt-outs from AI in essential services</span><span class="pc">83%</span></div><div class="panel" id="panel-144" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">69% of members agreed</span> <span class="res2">83% of those who were sure</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-144" data-edit="">A regulator must introduce a clear, accessible data-privacy signposting system that all companies must implement into the use of their systems and services, viable non-AI alternatives must be made available within essential services for those who want to opt-out, within a year.</p><div class="tally"><span class="bar" role="img" aria-label="25 strongly agreed, 29 agreed, 13 not sure, 3 disagreed, 8 strongly disagreed, of 78; the line is 70%"><i class="sa" style="width:32.051%"></i><i class="ag" style="width:37.179%"></i><i class="ns" style="width:16.667%"></i><i class="d" style="width:3.846%"></i><i class="sd" style="width:10.256%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>54</b> agreed <em>(25 strongly)</em></span><span><b>13</b> not sure</span><span><b>11</b> disagreed <em>(8 strongly)</em></span></div></div><p class="meta">Proposal 144 · Risk cluster: Everyone with data</p></div></div></div></div><div class="row"><div class="brick" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-195" style="--k:var(--orange);--d:var(--dark-blue)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-195" data-edit="">Fund redundancy and retraining</span><span class="pc">77%</span></div><div class="panel" id="panel-195" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">55% of members agreed</span> <span class="res2">77% of those who were sure</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-195" data-edit="">Parliament must require companies to provide enhanced redundancy and retraining and packages where AI adoption directly or indirectly results in job losses, with safeguards against fraudulent claims, straight away.</p><div class="tally"><span class="bar" role="img" aria-label="18 strongly agreed, 25 agreed, 22 not sure, 10 disagreed, 3 strongly disagreed, of 78; the line is 70%"><i class="sa" style="width:23.077%"></i><i class="ag" style="width:32.051%"></i><i class="ns" style="width:28.205%"></i><i class="d" style="width:12.821%"></i><i class="sd" style="width:3.846%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>43</b> agreed <em>(18 strongly)</em></span><span><b>22</b> not sure</span><span><b>13</b> disagreed <em>(3 strongly)</em></span></div></div><p class="meta">Proposal 195 · Risk cluster: People at work</p></div></div></div></div><div class="row"><div class="brick" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-222" style="--k:var(--orange);--d:var(--dark-blue)"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt" data-k="title-222" data-edit="">Guarantee basic services</span><span class="pc">76%</span></div><div class="panel" id="panel-222" inert=""><div class="clip"><div class="panel-in"><div class="res-row"><p class="res"><span class="hl">57% of members agreed</span> <span class="res2">76% of those who were sure</span></p><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></button></div><p class="full" data-k="full-222" data-edit="">Parliament must pass a bill for a Just AI Transition that sets up universal basic services, such as food and housing, run like the NHS, to protect people from mass unemployment caused by AI.</p><div class="tally"><span class="bar" role="img" aria-label="20 strongly agreed, 25 agreed, 20 not sure, 6 disagreed, 8 strongly disagreed, of 79; the line is 70%"><i class="sa" style="width:25.316%"></i><i class="ag" style="width:31.646%"></i><i class="ns" style="width:25.316%"></i><i class="d" style="width:7.595%"></i><i class="sd" style="width:10.127%"></i><b class="l"></b><b class="seventy">70%</b></span><div class="caps"><span><b>45</b> agreed <em>(20 strongly)</em></span><span><b>20</b> not sure</span><span><b>14</b> disagreed <em>(8 strongly)</em></span></div></div><p class="meta">Proposal 222 · Risk cluster: People at work</p></div></div></div></div></div><div class="tail swallow" aria-hidden="true"></div></div></div></section></div>
+    </div>
+  </section>
+
+  </div>
+
+</main>
+<script type="application/json" id="edits">{"title-23":"PLACE A moratorium on new data centres","h-public":"to protect the public","h-powers":"to secure our democracy","h-bodies":"to check and contain AI","title-197":"tACKLE AI crime","title-233":"ESTABLISH A watchdog and a yearly audit","h-work":"to support working people","h-world":"to bring countries together","title-133":"ESTABLISH A treaty to control AI in war","h-datacentres":"to control data centre development","h-children":"to care for children and learners","t-more-1":"","t-more-2":"","t-more-3":"","h-more2":"to begin work to"}</script>
+<script id="app">
+(function () {
+  'use strict';
+
+  /* ── the page as written, captured before anything changes it ─────── */
+  var SELF = document.currentScript ? document.currentScript.textContent : '';
+  var mainEl = document.querySelector('main');
+  var MAIN = mainEl.innerHTML;
+  var CSS = document.getElementById('css').textContent;
+  var TITLE = document.title;
+
+  function all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function one(sel, root) { return (root || document).querySelector(sel); }
+  function clean(s) { return String(s).replace(/[ \s]+/g, ' ').trim(); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+
+  /* every piece of wording has a key; several places can show the same key */
+  var bound = {}, DEFAULTS = {};
+  all('[data-k]', mainEl).forEach(function (el) {
+    var k = el.getAttribute('data-k');
+    if (!bound[k]) { bound[k] = []; DEFAULTS[k] = clean(el.textContent); }
+    bound[k].push(el);
+  });
+  function setText(k, text, except) {
+    (bound[k] || []).forEach(function (el) { if (el !== except) el.textContent = text; });
+  }
+  function current() {
+    var out = {};
+    Object.keys(bound).forEach(function (k) { out[k] = clean(bound[k][0].textContent); });
+    return out;
+  }
+
+  /* wording changed by the page's editors, saved inside the page itself */
+  var saved = {};
+  try { saved = JSON.parse(document.getElementById('edits').textContent) || {}; } catch (e) { saved = {}; }
+  Object.keys(saved).forEach(function (k) {
+    if (bound[k] && typeof saved[k] === 'string') setText(k, saved[k]);
+  });
+
+  var root = document.documentElement;
+  var calmQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function calm() { return !!(calmQuery && calmQuery.matches); }
+  var editing = false;
+
+  var shot = one('.shot'), scene = one('.scene'), hung = one('.hung'), card = one('.card');
+  var hall = one('.hall'), stage = one('.stage'), track = one('.track');
+  var banners = all('.banner', track);
+
+  /* ── measurements ─────────────────────────────────────────────────── */
+  var pinned = false, fx = false;
+  var vh = 0, vw = 0, shotH = 0;
+  var hallTop = 0, maxShift = 0, pad = 0, xNow = 0, xTo = 0;
+
+  function measure() {
+    vh = window.innerHeight || root.clientHeight; vw = root.clientWidth;
+    var wantFx = !calm() && vh <= 1500;
+    var wantPin = wantFx && vw >= 960 && vh >= 630;
+    if (wantFx !== fx) { fx = wantFx; root.classList.toggle('fx', fx); }
+    if (wantPin !== pinned) setPinned(wantPin);
+
+    /* find where the long iron beam falls on screen, however the photograph is cropped, and hang the title on it */
+    shotH = shot.offsetHeight;
+    var IW = 2560, IH = 1751, BEAM = 0.31, POSY = 0.3;
+    var s = Math.max(vw / IW, shotH / IH), imH = IH * s;
+    var beam = BEAM * imH - (imH - shotH) * POSY;
+    var half = hung.offsetHeight / 2;
+    beam = clamp(beam, half + 12, shotH - half - 12);
+    shot.style.setProperty('--beam', beam.toFixed(1) + 'px');
+    /* the results box sits lower, over the tables: below the room's Collective and Intelligence banners where
+       there is space, and always on the first screen */
+    var under = beam + half + clamp(vh * 0.035, 16, 34);
+    var clear = 0.6 * imH - (imH - shotH) * POSY + 14;
+    var low = shotH - card.offsetHeight - clamp(vh * 0.05, 20, 48);
+    shot.style.setProperty('--card', Math.max(under, Math.min(clear, low)).toFixed(1) + 'px');
+
+    if (pinned) {
+      pad = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+      /* measured from the last banner, not the track's scroll width, which the full-width rail line inflates */
+      var last = track.lastElementChild;
+      maxShift = Math.max(0, last.offsetLeft + last.offsetWidth + pad - stage.clientWidth);
+      hall.style.height = (stage.offsetHeight + maxShift) + 'px';
+    } else {
+      maxShift = 0; hall.style.height = '';
+    }
+    hallTop = hall.getBoundingClientRect().top + window.scrollY;
+  }
+
+  /* ── one frame: the photograph, what covers it, and the rail ──────── */
+  var queued = false;
+  function frame() {
+    queued = false;
+    var y = window.scrollY, again = false;
+
+    if (fx && !editing) {
+      if (y < shotH + 80) {
+        var t = clamp(y / shotH, 0, 1);
+        /* the room rises away a little faster than the page, into the charcoal */
+        scene.style.transform = 'translate3d(0,' + (-t * shotH * 0.16).toFixed(1) + 'px,0)';
+        /* the results box gets out of the way almost at once */
+        var f = clamp(1 - y / (vh * 0.2), 0, 1);
+        card.style.opacity = f.toFixed(3);
+        card.style.transform = 'translate3d(-50%,' + (-(1 - f) * 28).toFixed(1) + 'px,0)';
+        card.style.visibility = f < 0.02 ? 'hidden' : '';
+      }
+    } else {
+      scene.style.transform = ''; card.style.opacity = ''; card.style.transform = ''; card.style.visibility = '';
+    }
+
+    if (pinned) {
+      xTo = clamp(y - hallTop, 0, maxShift);
+      var d = xTo - xNow;
+      if (Math.abs(d) < 0.4) xNow = xTo; else { xNow += d * 0.16; again = true; }
+      track.style.transform = 'translate3d(' + (-xNow).toFixed(1) + 'px,0,0)';
+    }
+    if (again) queue();
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
+
+  /* ── bricks and their panels ──────────────────────────────────────── */
+  function panelOf(brick) { return document.getElementById(brick.getAttribute('aria-controls')); }
+  function brickOf(panel) { return one('[aria-controls="' + panel.id + '"]'); }
+  function isOpen(brick) { return brick.getAttribute('aria-expanded') === 'true'; }
+
+  function close(brick) {
+    var panel = panelOf(brick);
+    brick.setAttribute('aria-expanded', 'false');
+    panel.classList.remove('is-open'); panel.setAttribute('inert', '');
+  }
+
+  /* one result open to a banner at a time: picking another folds the first away */
+  function open(brick) {
+    var panel = panelOf(brick), banner = brick.closest('.banner');
+    all('.brick[aria-expanded="true"]', banner).forEach(function (b) { if (b !== brick) close(b); });
+    if (pinned) {
+      if (banner === banners[banners.length - 1]) {
+        /* the last banner simply grows, and the page scrolls on down it */
+        panel.style.setProperty('--room', 'none');
+      } else {
+        /* elsewhere on the rail, the result may use the screen down to its foot, and scrolls inside that if it is longer */
+        var room = Math.round(vh - brick.getBoundingClientRect().bottom - 20);
+        panel.style.setProperty('--room', Math.max(170, room) + 'px');
+      }
+      one('.clip', panel).scrollTop = 0;
+    }
+    brick.setAttribute('aria-expanded', 'true');
+    panel.classList.add('is-open'); panel.removeAttribute('inert');
+    window.setTimeout(function () { reveal(brick, banner, panel); }, calm() ? 0 : 520);
+  }
+
+  /* once it has unfolded, bring all of it into view if it ran off the screen */
+  function reveal(brick, banner, panel) {
+    if (!isOpen(brick)) return;
+    var smooth = calm() ? 'auto' : 'smooth';
+    if (pinned) {
+      measure();
+      var left = banner.offsetLeft - xTo, right = left + banner.offsetWidth;
+      if (left < 0 || right > vw - 16) window.scrollTo({ top: hallTop + clamp(banner.offsetLeft - pad, 0, maxShift), behavior: smooth });
+      return;
+    }
+    var r = panel.getBoundingClientRect(), s = brick.getBoundingClientRect();
+    if (r.bottom > vh - 12) {
+      var by = Math.min(r.bottom - vh + 24, s.top - 16);
+      if (by > 0) window.scrollBy({ top: by, behavior: smooth });
+    }
+  }
+  function toggle(brick) { if (isOpen(brick)) close(brick); else open(brick); }
+
+  function setPinned(on) {
+    pinned = on;
+    root.classList.toggle('pin', on);
+    if (!on) { track.style.transform = ''; hall.style.height = ''; xNow = xTo = 0; }
+    all('.panel', track).forEach(function (p) { p.style.removeProperty('--room'); });
+  }
+
+  /* bring a banner, or one brick in it, to where it can be read */
+  function goTo(banner, brick) {
+    var smooth = calm() ? 'auto' : 'smooth';
+    if (pinned) {
+      measure();
+      window.scrollTo({ top: hallTop + clamp(banner.offsetLeft - pad, 0, maxShift), behavior: smooth });
+    } else {
+      (brick || banner).scrollIntoView({ behavior: smooth, block: brick ? 'center' : 'start' });
+    }
+    if (brick && !isOpen(brick)) window.setTimeout(function () { if (!isOpen(brick)) open(brick); }, calm() ? 0 : 450);
+  }
+
+  /* ── the headline results turn over ───────────────────────────────── */
+  var hero = one('.hero'), his = all('.hi'), nextBtn = one('.next'), at = 0, held = false, clock = 0;
+  function show(i) {
+    if (i === at || !his[i]) return;
+    var was = his[at];
+    was.classList.remove('is-on'); was.classList.add('is-out');
+    window.setTimeout(function () { was.classList.remove('is-out'); }, 360);
+    at = i;
+    his[i].classList.add('is-on');
+  }
+  /* left alone, the next result comes up every few seconds; it waits while someone is reading or editing */
+  function wind() {
+    window.clearTimeout(clock);
+    if (calm() || his.length < 2) return;
+    clock = window.setTimeout(function () {
+      if (!held && !editing && !document.hidden) show((at + 1) % his.length);
+      wind();
+    }, 6000);
+  }
+  if (hero) {
+    hero.addEventListener('mouseenter', function () { held = true; });
+    hero.addEventListener('mouseleave', function () { held = false; });
+    hero.addEventListener('focusin', function () { held = true; });
+    hero.addEventListener('focusout', function () { held = false; });
+  }
+  if (nextBtn) nextBtn.addEventListener('click', function () { show((at + 1) % his.length); wind(); });
+  wind();
+
+  /* ── clicks and keys ──────────────────────────────────────────────── */
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t.closest) return;
+    if (editing && t.closest('[data-edit]')) { ev.preventDefault(); return; }   /* the click is for typing */
+    var shut = t.closest('.close');
+    if (shut) {
+      var b = brickOf(shut.closest('.panel'));
+      if (b) { close(b); b.focus({ preventScroll: true }); }
+      return;
+    }
+    var brick = t.closest('.brick');
+    if (brick) { toggle(brick); return; }
+    var jump = t.closest('[data-jump]');
+    if (jump) {
+      var target = one('[aria-controls="panel-' + jump.getAttribute('data-jump') + '"]');
+      if (target) { ev.preventDefault(); goTo(target.closest('.banner'), target); }
+    }
+  });
+  document.addEventListener('keydown', function (ev) {
+    var t = ev.target;
+    if (editing && t.closest && t.closest('[data-edit]')) {
+      if (ev.key === 'Enter') { ev.preventDefault(); t.blur(); }
+      if (ev.key === 'Escape') { t.blur(); }
+      return;
+    }
+    if (!t.classList) return;
+    if ((ev.key === 'Enter' || ev.key === ' ') && t.classList.contains('brick')) { ev.preventDefault(); toggle(t); return; }
+    if (ev.key === 'Escape') {
+      var panel = t.closest && t.closest('.panel');
+      var b = panel ? brickOf(panel) : (t.classList.contains('brick') ? t : null);
+      if (b && isOpen(b)) { close(b); b.focus({ preventScroll: true }); }
+    }
+  });
+  /* tabbing to a brick further along the rail brings its banner into view */
+  track.addEventListener('focusin', function (ev) {
+    if (!pinned || !ev.target.closest) return;
+    var banner = ev.target.closest('.banner');
+    if (!banner) return;
+    var left = banner.offsetLeft - xTo, right = left + banner.offsetWidth;
+    if (left < 0 || right > vw) window.scrollTo({ top: hallTop + clamp(banner.offsetLeft - pad, 0, maxShift), behavior: 'auto' });
+  });
+
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', function () { measure(); queue(); });
+  if (calmQuery && calmQuery.addEventListener) calmQuery.addEventListener('change', function () { measure(); queue(); });
+  if ('ResizeObserver' in window) new ResizeObserver(function () { measure(); queue(); }).observe(track);
+  window.addEventListener('load', function () { measure(); queue(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); queue(); });
+  measure(); frame();
+
+  /* ── editing the wording ──────────────────────────────────────────── */
+  function compose(edits) {
+    var json = JSON.stringify(edits).replace(/</g, '\\u003c');
+    return '<!DOCTYPE html>\n<html lang="en-GB">\n<head>\n<meta charset="utf-8">\n' +
+      '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+      '<meta name="color-scheme" content="light">\n<title>' + esc(TITLE) + '</title>\n' +
+      '<style id="css">' + CSS + '</style>\n</head>\n<body class="hotp">\n<main>' + MAIN + '</main>\n' +
+      '<script type="application/json" id="edits">' + json + '</scr' + 'ipt>\n' +
+      '<script id="app">' + SELF + '</scr' + 'ipt>\n</body>\n</html>\n';
+  }
+
+  function mount(artifact) {
+    var before = null, busy = false;
+    var fab = document.createElement('div'); fab.className = 'fab';
+    var status = document.createElement('p'); status.className = 'status'; status.setAttribute('role', 'status');
+    function btn(label, cls) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+      if (cls) b.className = cls; fab.appendChild(b); return b;
+    }
+    fab.appendChild(status);
+    var bEdit = btn('Edit', 'go'), bReset = btn('Restore original'), bCancel = btn('Cancel'), bSave = btn('Save', 'go');
+    document.body.appendChild(fab);
+
+    function mode(on) {
+      editing = on;
+      document.body.classList.toggle('editing', on);
+      bEdit.hidden = on; bReset.hidden = bCancel.hidden = bSave.hidden = !on;
+      all('[data-edit]', mainEl).forEach(function (el) {
+        if (!on) { el.removeAttribute('contenteditable'); el.removeAttribute('spellcheck'); return; }
+        el.setAttribute('contenteditable', 'plaintext-only');
+        if (el.contentEditable !== 'plaintext-only') el.setAttribute('contenteditable', 'true');
+        el.setAttribute('spellcheck', 'true');
+      });
+      measure(); queue();
+    }
+    function lock(on) { busy = on; bReset.disabled = bCancel.disabled = bSave.disabled = on; }
+
+    mode(false);
+
+    bEdit.addEventListener('click', function () {
+      before = current();
+      status.textContent = 'Click any wording to change it. Open a brick for its full text.';
+      mode(true);
+    });
+    bCancel.addEventListener('click', function () {
+      if (busy) return;
+      Object.keys(before).forEach(function (k) { setText(k, before[k]); });
+      status.textContent = ''; mode(false);
+    });
+    bReset.addEventListener('click', function () {
+      if (busy) return;
+      Object.keys(DEFAULTS).forEach(function (k) { setText(k, DEFAULTS[k]); });
+      status.textContent = 'Original wording is back. Save to keep it.';
+    });
+    bSave.addEventListener('click', function () {
+      if (busy) return;
+      var now = current(), edits = {};
+      Object.keys(now).forEach(function (k) { if (now[k] !== DEFAULTS[k]) edits[k] = now[k]; });
+      if (JSON.stringify(edits) === JSON.stringify(saved) && JSON.stringify(now) === JSON.stringify(before)) {
+        status.textContent = ''; mode(false); return;
+      }
+      lock(true); status.textContent = 'Saving…';
+      Promise.resolve().then(function () { return artifact.publish(compose(edits)); }).then(function () {
+        saved = edits; lock(false); mode(false);      /* every open copy of the page now reloads to this version */
+        status.textContent = 'Saved.';
+      }, function (err) {
+        var why = String((err && (err.code || err.name || err.message)) || err);
+        lock(false);
+        if (/conflict/i.test(why)) status.textContent = 'Someone else saved just before you. The page will reload with their version.';
+        else if (/not_granted|not_writer/i.test(why)) status.textContent = 'You can view this page but not change it.';
+        else status.textContent = 'That didn’t save. Check your connection and try again.';
+      });
+    });
+
+    /* keep every place that shows the same wording in step while typing */
+    mainEl.addEventListener('input', function (ev) {
+      var el = ev.target.closest ? ev.target.closest('[data-edit]') : null;
+      if (el) setText(el.getAttribute('data-k'), el.textContent, el);
+    });
+    /* paste as plain words where the browser has no plain-text editing */
+    mainEl.addEventListener('paste', function (ev) {
+      var el = ev.target.closest ? ev.target.closest('[data-edit]') : null;
+      if (!el || el.contentEditable === 'plaintext-only') return;
+      ev.preventDefault();
+      var text = clean((ev.clipboardData || window.clipboardData).getData('text'));
+      var sel = window.getSelection();
+      if (!sel.rangeCount) return;
+      var r = sel.getRangeAt(0); r.deleteContents(); r.insertNode(document.createTextNode(text)); r.collapse(false);
+      setText(el.getAttribute('data-k'), el.textContent, el);
+    });
+  }
+
+  /* the Edit button appears only where the page can save itself and the viewer may edit it */
+  var asked = false, tries = 0;
+  function boot() {
+    if (asked) return;
+    if (!window.claude || typeof window.claude.use !== 'function') {
+      if (tries++ < 40) window.setTimeout(boot, 250);   /* the host can arrive a moment after the page */
+      return;
+    }
+    asked = true;
+    Promise.all([window.claude.use('artifact'), window.claude.use('user')]).then(function (r) {
+      var artifact = r[0], user = r[1];
+      if (!artifact) return;
+      return Promise.resolve(user ? user.canEdit() : true).then(function (can) {
+        if (can !== false) mount(artifact);
+      });
+    }).catch(function () {});
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
