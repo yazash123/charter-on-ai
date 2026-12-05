@@ -92,10 +92,54 @@ for item in main.select(".track > *"):
 
 body = "\n".join(parts)
 block = (
-    '<details class="charter-text">\n'
-    "<summary>Read the full People’s Charter on AI as text</summary>\n"
-    f"{body}\n"
+    '<details class="charter-ai-text">\n'
+    '<summary><span>Read the full People’s Charter on AI as text</span><i aria-hidden="true"></i></summary>\n'
+    f'<div class="charter-ai-text-in">\n{body}\n</div>\n'
     "</details>\n"
 )
 open(out, "w", encoding="utf-8").write(block)
 print(f"{len(block):,} characters; {block.count('<h4>')} proposals")
+
+# the whole thing as one Webflow Code Embed: the designed page in its frame, the text under it
+EMBED_HEAD = """<div class="charter-ai-embed">
+<iframe id="charter-ai" src="https://yazash123.github.io/charter-on-ai/" title="The People's Charter on AI"></iframe>
+"""
+EMBED_TAIL = """</div>
+<style>
+.charter-ai-embed { background: #252329; color: #fff; padding-top: 80px; }
+.charter-ai-embed iframe { display: block; width: 100%; height: calc(100vh - 80px); border: 0; }
+.charter-ai-text { max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 32px); }
+.charter-ai-text summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 20px 0 22px; border-top: 2px solid #fff; cursor: pointer;
+  font: 600 13px/1.4 Bbbpoppinstn, Poppins, system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #fff; }
+.charter-ai-text summary::-webkit-details-marker { display: none; }
+.charter-ai-text summary:hover, .charter-ai-text summary:focus-visible { color: #f0e060; }
+.charter-ai-text summary:focus-visible { outline: 2px solid #f0e060; outline-offset: 4px; }
+.charter-ai-text summary i { position: relative; flex: 0 0 auto; width: 16px; height: 16px; }
+.charter-ai-text summary i::before, .charter-ai-text summary i::after { content: ""; position: absolute; left: 0; top: 7px; width: 16px; height: 2px; background: currentColor; transition: transform .3s ease; }
+.charter-ai-text summary i::after { transform: rotate(90deg); }
+.charter-ai-text[open] summary i::after { transform: rotate(0); }
+.charter-ai-text-in { max-width: 46em; padding: 8px 0 72px; font: 400 16px/1.6 Bbbpoppinstn, Poppins, system-ui, sans-serif; color: rgba(255,255,255,.9); }
+.charter-ai-text-in h2, .charter-ai-text-in h3 { font-family: Adelphe, Georgia, serif; font-weight: 600; color: #fff; letter-spacing: 0; text-transform: none; }
+.charter-ai-text-in h2 { font-size: 36px; line-height: 1.15; margin: 8px 0 16px; }
+.charter-ai-text-in h3 { font-size: 26px; line-height: 1.2; margin: 52px 0 8px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.35); }
+.charter-ai-text-in h4 { font: 700 16px/1.4 Bbbpoppinstn, Poppins, system-ui, sans-serif; color: #f0e060; margin: 28px 0 6px; letter-spacing: 0; text-transform: none; }
+.charter-ai-text-in p { margin: 0 0 8px; font-size: 16px; line-height: 1.6; color: inherit; }
+.charter-ai-text-in h4 + p + p { font-size: 13.5px; line-height: 1.5; color: rgba(255,255,255,.7); }
+</style>
+<script>
+(function () {
+  var f = document.getElementById('charter-ai'), nav = document.querySelector('.navbar');
+  function fit() {
+    var h = nav ? nav.getBoundingClientRect().height : 80;
+    f.parentNode.style.paddingTop = h + 'px';
+    f.style.height = (window.innerHeight - h) + 'px';
+  }
+  fit(); window.addEventListener('resize', fit);
+})();
+</script>
+"""
+embed = EMBED_HEAD + block + EMBED_TAIL
+embed_out = out.replace("text-version", "webflow-embed")
+open(embed_out, "w", encoding="utf-8").write(embed)
+print(f"{embed_out}: {len(embed):,} characters (Webflow limit 50,000)")
