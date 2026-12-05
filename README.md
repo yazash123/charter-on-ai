@@ -35,7 +35,9 @@ The page scrolls inside its own frame (the banners travel sideways as you scroll
 
 An iframe's contents count as another site, so Google and scrapers don't read them as part of houseofthepeople.uk. `text-version.html` holds every proposal, result and percentage as plain HTML inside a collapsible `<details>` block. Paste it into a Code Embed (or a Rich Text element) on the same Webflow page as the iframe. It is under 18,000 characters, well within Webflow's 50,000 limit.
 
-It is a separate copy: after changing the page, regenerate it with
+`webflow-embed.html` is the whole thing as one Code Embed (about 20,000 characters): the iframe, then the text version styled to match (charcoal strip, the site's own Adelphe and Poppins), then the navbar fit script. That is the one to paste.
+
+Both are separate copies of the page's words: after changing the page, regenerate them with
 
 ```
 python3 tools/build_text_version.py index.html text-version.html
